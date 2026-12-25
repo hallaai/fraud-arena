@@ -112,6 +112,34 @@ Under the hood, this runs `python site/build.py` (template + latest results → 
 
 Red agents act **only** through the simulator API and output structured actions, never social-engineering scripts or real-world instructions. The generated attack corpus is not published. See [`docs/safety.md`](docs/safety.md).
 
+## The story so far, in plain words
+
+**What we built.** A virtual UAE bank on fully synthetic data: 3,000 customers (salaried expats, Emirati retail clients, SMEs, students, high-net-worth clients, general trading companies) and about half a million transactions over three months. Two sides play inside it, round after round. Attacker agents design laundering schemes; the defence tries to catch them. Both learn.
+
+**Experiment 0: the "too good to be true" result.** The defence started from textbook examples, and the attacker beat it about 9 times out of 10. After one round of retraining, the defence caught 100%. That was suspicious. We found two measurement bugs that inflated the score, and the simulated world was too simple.
+
+**Experiment 1: an honest picture.** We made the attacker smarter. It sees how suspicious the model finds a scheme and adapts. It chooses which kind of customer to hide behind, recruits older accounts as mules and hides mule networks. Even after five rounds of retraining, roughly a quarter of its schemes still get through.
+
+**Main findings**
+1. **Testing only on known schemes gives false confidence.** A defence checked on known typologies looks perfect. Against the adaptive attacker it catches about half (47–60%). Hardened in the arena, it catches about 80–90%.
+2. **Hardening generalises.** The hardened defence also catches APP scams (victims talked into sending money), a scheme it never saw in training: 98–100%.
+3. **Residual risk hides in trade.** Every scheme that still gets through sits behind a general trading company, where money arrives and leaves abroad almost immediately. Mule networks are always caught. This matches where the UAE's real exposure lies: trade-based money laundering.
+4. **Explanations can be verified, not just generated.** The investigator agent writes a report in which every sentence must cite a specific ledger record, and plain code (not a neural network) recomputes every number. We injected two false sentences, a fake sanctions wire and a wrong total. Both were rejected automatically.
+
+**Caveats.** Synthetic data, not a real bank. A single run, so differences of a few points are not yet proven. The attacker is stronger than a real one because it sees the model's score, so the results are a pessimistic estimate for the defence, which is the right side to err on.
+
+## Roadmap
+
+| # | Next step | Why | Success looks like |
+|---|---|---|---|
+| 1 | **Peer-group baselines for trading companies**: compare each company with similar companies (sector, size, corridor), not with all customers | Every surviving scheme hides behind a trading company | Adaptive-attack recall rises well above 80% at the same 1% alert budget |
+| 2 | **5+ seeds with confidence intervals** for every arm | One run cannot prove a 3-point difference | Graph-vs-node and v0-vs-v1 gaps reported with 95% CIs |
+| 3 | **Trade signals**: synthetic invoices and shipments, price and quantity consistency, counterparty-country risk | Trade-based laundering is invisible in payments alone | The trading-company blind spot shrinks on the coverage map |
+| 4 | **Learned GNN** (PyG) instead of fixed 1-hop aggregation | Multi-hop layering and shared counterparties | Beats the aggregation baseline on mule and layering schemes |
+| 5 | **LLM strategist for red**, run head-to-head against the evolutionary search | Test whether language-model planning finds new evasion families | New evasions that evolution did not find, still parameter-only (see `docs/safety.md`) |
+| 6 | **Transaction foundation model**: pre-train on event sequences, feed embeddings to blue and per-event attributions to the investigator | Track 1 of the plan; strongest signal in the literature | Higher AP than hand-crafted features; attributions cited in reports |
+| 7 | **Bank pilot inside the perimeter**: replay historical cases, measure transfer from synthetic to real | The only proof that matters | Arena-hardened model beats the incumbent on historical cases with an analyst-reviewed sample |
+
 ## Latest results
 
 **Experiment 1** (adaptive attackers vs graph-aware defenders, synthetic UAE bank, 3,000 customers, 511k transactions):
