@@ -196,10 +196,10 @@ Permutation importance for the final v1/graph defender (`results/exp1/feature_im
 **Main findings**
 1. **Testing only on known schemes gives false confidence.** A defence checked on known typologies looks perfect. Against the adaptive attacker it catches about half (47–60%). Hardened in the arena, it catches about 80–90%.
 2. **Hardening generalises.** The hardened defence also catches APP scams (victims talked into sending money), a scheme it never saw in training: 98–100%.
-3. **Residual risk hides in trade.** Every scheme that still gets through sits behind a general trading company, where money arrives and leaves abroad almost immediately. Mule networks are always caught. This matches where the UAE's real exposure lies: trade-based money laundering.
+3. **Residual risk hides behind trading-company cover.** Every scheme that still gets through uses a general trading company's account as cover, where money normally arrives and leaves abroad almost immediately. Mule networks are always caught. This is consistent with the trade-based money-laundering risk highlighted for the UAE: FATF's 2020 mutual evaluation of the UAE named trade-based money laundering among the sophisticated risks it was too early to see mitigated ([FATF executive summary](https://www.fatf-gafi.org/content/dam/fatf-gafi/mer/Executive-Summary-Mutual-Evaluation-Report-UAE-2020.pdf)), and the CBUAE has run a thematic review on trade-based money laundering ([CBUAE thematic review](https://centralbank.ae/media/n5rfrr2c/thematic-on-targeted-financial-sanctions-tfs-and-trade-based-money-laundering-tbml-issued-2022.pdf)). **Caveat: this is partly built into the simulator.** General trading companies are the only legitimate customers whose normal behaviour is high turnover with money leaving quickly, so any fast-moving scheme hides best behind them. The result shows *our detector's* blind spot; it is not independent evidence about the UAE. It is not a claim that trading companies commit fraud or are high-risk customers; they are used here as *cover*.
 4. **Explanations can be verified, not just generated.** The investigator agent writes a report in which every sentence must cite a specific ledger record, and plain code (not a neural network) recomputes every number. We injected two false sentences, a fake sanctions wire and a wrong total. Both were rejected automatically.
 
-**Caveats.** Synthetic data, not a real bank. A single run, so differences of a few points are not yet proven. The attacker is stronger than a real one because it sees the model's score, so the results are a pessimistic estimate for the defence, which is the right side to err on.
+**Caveats.** Synthetic data, not a real bank. The trading-company finding is partly built into the simulator (see finding 3). Experiment 1's "graph features help" was a single-seed result that Experiment 2 did not confirm. A single run, so differences of a few points are not yet proven. The attacker is stronger than a real one because it sees the model's score, so the results are a pessimistic estimate for the defence, which is the right side to err on.
 
 ## Roadmap
 
@@ -227,7 +227,7 @@ Details: [`results/exp2/RESULTS.md`](results/exp2/RESULTS.md).
 **Experiment 1** (adaptive attackers vs graph-aware defenders, synthetic UAE bank, 3,000 customers, 511k transactions):
 - An adaptive attacker that sees risk scores, chooses its cover account type and camouflages mule networks keeps **20–30%** of schemes undetected even after 5 rounds of retraining. A naive attacker is caught ~100% of the time.
 - A defender hardened only against known or naive typologies catches just **47–60%** of adaptive attacks. Hardened against the adaptive attacker, it catches **78–89%**, and **98–100%** of a never-seen typology (APP scams).
-- **Every surviving scheme hides behind a general trading company.** Residual risk concentrates in trade-based laundering.
+- **Every surviving scheme uses a general trading company's account as cover.** Partly by construction (they are the simulator's only high-turnover legitimate customers), but consistent with the trade-based laundering risk FATF highlighted for the UAE. Not a claim that trading companies commit fraud.
 
 Details: [`results/exp1/RESULTS.md`](results/exp1/RESULTS.md). Earlier baseline: [`results/exp0/RESULTS.md`](results/exp0/RESULTS.md).
 

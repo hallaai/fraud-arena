@@ -1,5 +1,7 @@
 # Experiment 1: adaptive attackers vs graph-aware defenders
 
+> **Corrections (later experiments):** finding 4 on graph features is superseded by Experiment 2/2b: over 5 seeds, fixed graph aggregates add +0.0 ± 2.6 pp, and a learned graph network adds nothing beyond a plain neural network. Finding 5 has been reworded with sources and a caveat. See [`../exp2/RESULTS.md`](../exp2/RESULTS.md).
+
 **Question.** Experiment 0 plateaued at 100% detection after one round, which looked too good to be true. Does a stronger, more realistic attacker break that plateau? Do graph features help?
 
 ## What changed since Experiment 0
@@ -48,6 +50,8 @@ v0/node 83% · v0/graph 97% · v1/node 98% · v1/graph 100%
 | v1, graph features | 93–100% | 78–90% | 100% |
 
 ### Where the surviving schemes hide (v1/graph final pool vs final defender)
+
+_Note: trading companies are the only high-turnover legitimate persona in the simulator, so this outcome is partly by construction (see finding 5)._
 Every scheme that still evades uses a **general trading company** as cover: rapid pass-through exiting via card or SWIFT, and structuring exiting via exchange house. No surviving scheme uses a mule network.
 
 ## Findings
@@ -55,8 +59,8 @@ Every scheme that still evades uses a **general trading company** as cover: rapi
 1. **The Experiment 0 plateau was an artefact of a weak attacker and a too-simple world.** With score feedback, a choice of cover persona and network camouflage, 20–30% of attacker schemes keep evading even after 5 rounds of retraining. Against the naive attacker, detection stays near 100%.
 2. **Testing only against textbook or naive attacks gives false confidence.** Every defender catches 100% of naive attacks. But a defender hardened only against them catches just **47–60%** of adaptive attacks. Hardening against the adaptive attacker raises that to **78–89%**. *Implication for a bank: a model-validation report that tests on known typologies is not evidence of robustness.*
 3. **Stronger adversaries generalise better.** Defenders trained against v1 reach 98–100% on the never-seen APP-scam typology, against 80–97% for v0-trained ones.
-4. **Graph features help, but modestly and not where you might expect.** They added about 3 percentage points on average against v1 (single seed: not yet significant). They lifted held-out APP-scam recall for the v0-trained defender from 80% to 100%. Mule networks are already caught at 100% by node features. The residual risk is single-account schemes behind high-turnover businesses, which 1-hop aggregation cannot see.
-5. **Residual risk concentrates in trade-based laundering.** This matches the UAE's known exposure. Next detection signals: invoice and trade-document consistency, counterparty-country risk, and peer-group baselines for trading companies (compare each company against similar companies, not against all customers).
+4. ~~**Graph features help, but modestly.**~~ *Superseded by Experiment 2/2b: over 5 seeds the gain is +0.0 ± 2.6 pp.* On this single seed they added about 3 percentage points against v1 (not significant). They lifted held-out APP-scam recall for the v0-trained defender from 80% to 100%. Mule networks are already caught at 100% by node features. The residual risk is single-account schemes behind high-turnover businesses, which 1-hop aggregation cannot see.
+5. **Residual risk concentrates behind trading-company cover.** This is consistent with the trade-based money-laundering risk highlighted for the UAE: FATF's 2020 mutual evaluation of the UAE named trade-based money laundering among the sophisticated risks it was too early to see mitigated ([FATF executive summary](https://www.fatf-gafi.org/content/dam/fatf-gafi/mer/Executive-Summary-Mutual-Evaluation-Report-UAE-2020.pdf)), and the CBUAE has run a thematic review on trade-based money laundering ([CBUAE thematic review](https://centralbank.ae/media/n5rfrr2c/thematic-on-targeted-financial-sanctions-tfs-and-trade-based-money-laundering-tbml-issued-2022.pdf)). **Caveat: this is partly built into the simulator.** General trading companies are the only legitimate customers whose normal behaviour is high turnover with money leaving quickly, so any fast-moving scheme hides best behind them. The result shows *our detector's* blind spot; it is not independent evidence about the UAE. It is not a claim that trading companies commit fraud or are high-risk customers; they are used here as *cover*. Next detection signals: invoice and trade-document consistency, counterparty-country risk, and peer-group baselines for trading companies (compare each company against similar companies, not against all customers).
 
 ## Limitations
 
