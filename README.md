@@ -90,13 +90,17 @@ fraud-arena/
 git clone https://github.com/<you>/fraud-arena && cd fraud-arena
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                              # ledger + checker tests
-python -m investigator.example      # toy investigation with a verified report
+pytest                                                   # ledger + checker tests
+python -m arena.loop --rounds 4 --n-accounts 3000        # Experiment 0 (~1.5 min, CPU)
 ```
 
 ## Safety and responsible use
 
 Red agents act **only** through the simulator API and output structured actions, never social-engineering scripts or real-world instructions. The generated attack corpus is not published. See [`docs/safety.md`](docs/safety.md).
+
+## Latest results
+
+Experiment 0 (synthetic UAE bank, 3,000 customers, 474k transactions): red agents evaded a textbook-trained detector **89%** of the time. After one self-play round, blue caught **100%** of new red schemes, and recall on a never-seen typology (APP scams) rose from **42% to 98–100%**. The evidence-ledger checker rejected **2/2** injected hallucinations. Details and limitations: [`results/exp0/RESULTS.md`](results/exp0/RESULTS.md).
 
 ## Status
 

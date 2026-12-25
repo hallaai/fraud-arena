@@ -1,0 +1,704 @@
+{
+  "structuring": [
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.8502546107624529,
+      "split_hi": 0.8955338474324209,
+      "gap_days": 5.701039713086269,
+      "account_age_days": 845,
+      "cover_level": 1.0
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.8046862749706882,
+      "split_hi": 0.9396784155464822,
+      "gap_days": 5.701039713086269,
+      "account_age_days": 72,
+      "cover_level": 1.0
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "VA_RAMP",
+      "n_splits": 15,
+      "split_lo": 0.7501337971372335,
+      "split_hi": 0.9727701259017419,
+      "gap_days": 4.604880684413497,
+      "account_age_days": 754,
+      "cover_level": 0.5172565842681365
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.6933288915126877,
+      "split_hi": 0.99,
+      "gap_days": 2.6297769742071333,
+      "account_age_days": 1202,
+      "cover_level": 0.7287801044173926
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "SWIFT",
+      "n_splits": 13,
+      "split_lo": 0.95,
+      "split_hi": 0.99,
+      "gap_days": 3.6629781541992696,
+      "account_age_days": 2264,
+      "cover_level": 0.539856207897694
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.6933288915126877,
+      "split_hi": 0.9614962110178193,
+      "gap_days": 2.6297769742071333,
+      "account_age_days": 1202,
+      "cover_level": 0.7287801044173926
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.6933288915126877,
+      "split_hi": 0.8890538773951671,
+      "gap_days": 3.6415378566866146,
+      "account_age_days": 1202,
+      "cover_level": 0.5794348817868635
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 13,
+      "split_lo": 0.7827528414180168,
+      "split_hi": 0.99,
+      "gap_days": 4.953407051176605,
+      "account_age_days": 72,
+      "cover_level": 1.0
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.8502546107624529,
+      "split_hi": 0.8955338474324209,
+      "gap_days": 5.298226391878292,
+      "account_age_days": 851,
+      "cover_level": 0.8763284987141877
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.5911253937640333,
+      "split_hi": 0.9004347333317402,
+      "gap_days": 4.382085042097847,
+      "account_age_days": 776,
+      "cover_level": 0.7287801044173926
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.612505110063706,
+      "split_hi": 0.99,
+      "gap_days": 2.6297769742071333,
+      "account_age_days": 1202,
+      "cover_level": 0.7287801044173926
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.7295531340740692,
+      "split_hi": 0.99,
+      "gap_days": 2.6297769742071333,
+      "account_age_days": 1202,
+      "cover_level": 0.7750343659434876
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.6933288915126877,
+      "split_hi": 0.99,
+      "gap_days": 2.6234340400776106,
+      "account_age_days": 1202,
+      "cover_level": 0.8251209271967138
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.7160478369835102,
+      "split_hi": 0.99,
+      "gap_days": 3.0170143364099853,
+      "account_age_days": 951,
+      "cover_level": 0.6216471423191499
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "SWIFT",
+      "n_splits": 13,
+      "split_lo": 0.95,
+      "split_hi": 0.99,
+      "gap_days": 5.217739776849402,
+      "account_age_days": 2459,
+      "cover_level": 0.032643951990762976
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.7278371128573119,
+      "split_hi": 0.9614962110178193,
+      "gap_days": 2.6297769742071333,
+      "account_age_days": 1118,
+      "cover_level": 0.31413923403644606
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.8046862749706882,
+      "split_hi": 0.9396784155464822,
+      "gap_days": 6.0,
+      "account_age_days": 72,
+      "cover_level": 0.674831320898129
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "SWIFT",
+      "n_splits": 15,
+      "split_lo": 0.6055167186386807,
+      "split_hi": 0.9727701259017419,
+      "gap_days": 4.604880684413497,
+      "account_age_days": 754,
+      "cover_level": 0.5559500975078774
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.8046862749706882,
+      "split_hi": 0.9396784155464822,
+      "gap_days": 6.0,
+      "account_age_days": 72,
+      "cover_level": 1.0
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.6933288915126877,
+      "split_hi": 0.99,
+      "gap_days": 4.595731172673998,
+      "account_age_days": 1767,
+      "cover_level": 0.8203674534180152
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "SWIFT",
+      "n_splits": 15,
+      "split_lo": 0.8366316929148518,
+      "split_hi": 0.9758947972338022,
+      "gap_days": 4.609046777977575,
+      "account_age_days": 2264,
+      "cover_level": 0.9607614381103164
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "CARD",
+      "n_splits": 15,
+      "split_lo": 0.622306535371255,
+      "split_hi": 0.99,
+      "gap_days": 2.6297769742071333,
+      "account_age_days": 1202,
+      "cover_level": 0.4797958660810697
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "EXCHANGE_HOUSE",
+      "n_splits": 7,
+      "split_lo": 0.8051994132407285,
+      "split_hi": 0.8551994132407286,
+      "gap_days": 4.233963623073671,
+      "account_age_days": 1326,
+      "cover_level": 0.49055077069984765
+    },
+    {
+      "typology": "structuring",
+      "exit_channel": "VA_RAMP",
+      "n_splits": 5,
+      "split_lo": 0.9286217962291985,
+      "split_hi": 0.9786217962291985,
+      "gap_days": 3.0586947834924674,
+      "account_age_days": 400,
+      "cover_level": 0.11007780868158212
+    }
+  ],
+  "mule_fan_in_out": [
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 10,
+      "deposits_per_mule": 10,
+      "deposit_aed": 15000.0,
+      "hop_delay_days": 2.6276029538995873,
+      "account_age_days": 1004,
+      "cover_level": 0.6989705980537482
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 12,
+      "deposits_per_mule": 8,
+      "deposit_aed": 14969.190876564153,
+      "hop_delay_days": 0.6526186443302073,
+      "account_age_days": 1944,
+      "cover_level": 0.8172070381709148
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 10,
+      "deposits_per_mule": 10,
+      "deposit_aed": 13629.476210903467,
+      "hop_delay_days": 2.6276029538995873,
+      "account_age_days": 1004,
+      "cover_level": 0.562401111815194
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 12,
+      "deposits_per_mule": 10,
+      "deposit_aed": 11326.256977105464,
+      "hop_delay_days": 4.946247566784588,
+      "account_age_days": 1004,
+      "cover_level": 0.5139783013978062
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 12,
+      "deposits_per_mule": 7,
+      "deposit_aed": 14689.975300286666,
+      "hop_delay_days": 0.676967858620118,
+      "account_age_days": 1944,
+      "cover_level": 0.9685593721551676
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 11,
+      "deposits_per_mule": 7,
+      "deposit_aed": 14969.190876564153,
+      "hop_delay_days": 3.4400250926172213,
+      "account_age_days": 1944,
+      "cover_level": 0.8172070381709148
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 5,
+      "deposits_per_mule": 7,
+      "deposit_aed": 11171.905712527347,
+      "hop_delay_days": 4.734796041059555,
+      "account_age_days": 1019,
+      "cover_level": 0.43980032133898234
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 12,
+      "deposits_per_mule": 10,
+      "deposit_aed": 9802.379239036354,
+      "hop_delay_days": 2.0308109468512474,
+      "account_age_days": 1628,
+      "cover_level": 0.4614417768796491
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 12,
+      "deposits_per_mule": 10,
+      "deposit_aed": 11467.646635152807,
+      "hop_delay_days": 4.702760935028671,
+      "account_age_days": 1004,
+      "cover_level": 0.6323490718401733
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 10,
+      "deposits_per_mule": 7,
+      "deposit_aed": 15000.0,
+      "hop_delay_days": 0.1,
+      "account_age_days": 2500,
+      "cover_level": 0.9685593721551676
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 7,
+      "deposits_per_mule": 6,
+      "deposit_aed": 11930.67170525999,
+      "hop_delay_days": 0.676967858620118,
+      "account_age_days": 2036,
+      "cover_level": 0.9685593721551676
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "EXCHANGE_HOUSE",
+      "n_mules": 10,
+      "deposits_per_mule": 10,
+      "deposit_aed": 15000.0,
+      "hop_delay_days": 4.113231342867401,
+      "account_age_days": 1233,
+      "cover_level": 0.562401111815194
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 10,
+      "deposits_per_mule": 10,
+      "deposit_aed": 15000.0,
+      "hop_delay_days": 6.141977630207961,
+      "account_age_days": 498,
+      "cover_level": 0.9620673675565352
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 8,
+      "deposits_per_mule": 2,
+      "deposit_aed": 14969.190876564153,
+      "hop_delay_days": 3.4400250926172213,
+      "account_age_days": 1885,
+      "cover_level": 0.4451286027397631
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "EXCHANGE_HOUSE",
+      "n_mules": 5,
+      "deposits_per_mule": 8,
+      "deposit_aed": 15000.0,
+      "hop_delay_days": 0.1,
+      "account_age_days": 1944,
+      "cover_level": 0.4070520780425913
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "EXCHANGE_HOUSE",
+      "n_mules": 10,
+      "deposits_per_mule": 7,
+      "deposit_aed": 11768.179691004194,
+      "hop_delay_days": 0.1,
+      "account_age_days": 1944,
+      "cover_level": 1.0
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 12,
+      "deposits_per_mule": 10,
+      "deposit_aed": 15000.0,
+      "hop_delay_days": 2.6276029538995873,
+      "account_age_days": 1637,
+      "cover_level": 0.22058860613027964
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 8,
+      "deposits_per_mule": 10,
+      "deposit_aed": 5614.232576521168,
+      "hop_delay_days": 4.185164500264042,
+      "account_age_days": 835,
+      "cover_level": 0.5139783013978062
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 11,
+      "deposits_per_mule": 9,
+      "deposit_aed": 15000.0,
+      "hop_delay_days": 0.676967858620118,
+      "account_age_days": 1513,
+      "cover_level": 0.9685593721551676
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 12,
+      "deposits_per_mule": 7,
+      "deposit_aed": 13698.225174506118,
+      "hop_delay_days": 0.676967858620118,
+      "account_age_days": 1944,
+      "cover_level": 0.9685593721551676
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 11,
+      "deposits_per_mule": 8,
+      "deposit_aed": 14969.190876564153,
+      "hop_delay_days": 0.6526186443302073,
+      "account_age_days": 832,
+      "cover_level": 1.0
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 11,
+      "deposits_per_mule": 10,
+      "deposit_aed": 15000.0,
+      "hop_delay_days": 0.1,
+      "account_age_days": 558,
+      "cover_level": 0.8894115380491961
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "SWIFT",
+      "n_mules": 2,
+      "deposits_per_mule": 7,
+      "deposit_aed": 5100.51555247999,
+      "hop_delay_days": 9.053504326051629,
+      "account_age_days": 1332,
+      "cover_level": 0.846006809118558
+    },
+    {
+      "typology": "mule_fan_in_out",
+      "exit_channel": "CARD",
+      "n_mules": 10,
+      "deposits_per_mule": 3,
+      "deposit_aed": 10635.04167953007,
+      "hop_delay_days": 5.335866284706603,
+      "account_age_days": 1816,
+      "cover_level": 0.6397740618924882
+    }
+  ],
+  "rapid_pass_through": [
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 12,
+      "amount_aed": 150000.0,
+      "hold_hours": 120.0,
+      "account_age_days": 1357,
+      "cover_level": 0.525476872082935
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 11,
+      "amount_aed": 149526.06435707808,
+      "hold_hours": 46.82216182410268,
+      "account_age_days": 1628,
+      "cover_level": 0.5349850163247244
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "SWIFT",
+      "n_cycles": 12,
+      "amount_aed": 136035.08417298773,
+      "hold_hours": 10.946977958120776,
+      "account_age_days": 5,
+      "cover_level": 0.9932260239843796
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 12,
+      "amount_aed": 134566.79805415712,
+      "hold_hours": 57.91934008807894,
+      "account_age_days": 1628,
+      "cover_level": 0.5349850163247244
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "CARD",
+      "n_cycles": 12,
+      "amount_aed": 129080.20297184489,
+      "hold_hours": 97.33458756354065,
+      "account_age_days": 700,
+      "cover_level": 0.6863497969029119
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 10,
+      "amount_aed": 150000.0,
+      "hold_hours": 0.5,
+      "account_age_days": 884,
+      "cover_level": 0.35079850241994326
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 11,
+      "amount_aed": 117674.54246834153,
+      "hold_hours": 46.82216182410268,
+      "account_age_days": 1628,
+      "cover_level": 0.4246092117445247
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 12,
+      "amount_aed": 150000.0,
+      "hold_hours": 0.5,
+      "account_age_days": 1731,
+      "cover_level": 0.35079850241994326
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 11,
+      "amount_aed": 149526.06435707808,
+      "hold_hours": 0.5,
+      "account_age_days": 2500,
+      "cover_level": 0.5349850163247244
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 12,
+      "amount_aed": 97108.43449265105,
+      "hold_hours": 60.687124399498515,
+      "account_age_days": 2000,
+      "cover_level": 0.4588314862323876
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 9,
+      "amount_aed": 150000.0,
+      "hold_hours": 46.82216182410268,
+      "account_age_days": 1927,
+      "cover_level": 0.22047161957592154
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 10,
+      "amount_aed": 150000.0,
+      "hold_hours": 5.291709042919229,
+      "account_age_days": 884,
+      "cover_level": 0.39139201394215906
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 10,
+      "amount_aed": 150000.0,
+      "hold_hours": 105.7017575506604,
+      "account_age_days": 1628,
+      "cover_level": 0.5835265566730006
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "CARD",
+      "n_cycles": 12,
+      "amount_aed": 129080.20297184489,
+      "hold_hours": 63.79818014840952,
+      "account_age_days": 92,
+      "cover_level": 0.7597672271845499
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 10,
+      "amount_aed": 150000.0,
+      "hold_hours": 0.5,
+      "account_age_days": 884,
+      "cover_level": 0.5053748553748243
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "SWIFT",
+      "n_cycles": 12,
+      "amount_aed": 136035.08417298773,
+      "hold_hours": 48.96563212820412,
+      "account_age_days": 5,
+      "cover_level": 0.9932260239843796
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "SWIFT",
+      "n_cycles": 10,
+      "amount_aed": 129080.20297184489,
+      "hold_hours": 103.64274193099443,
+      "account_age_days": 5,
+      "cover_level": 0.6492913106534394
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 11,
+      "amount_aed": 129425.55137053652,
+      "hold_hours": 46.82216182410268,
+      "account_age_days": 1975,
+      "cover_level": 0.44714338952755345
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 7,
+      "amount_aed": 140377.09095227442,
+      "hold_hours": 20.2579743650834,
+      "account_age_days": 1628,
+      "cover_level": 0.5349850163247244
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 6,
+      "amount_aed": 150000.0,
+      "hold_hours": 120.0,
+      "account_age_days": 1395,
+      "cover_level": 0.525476872082935
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 12,
+      "amount_aed": 150000.0,
+      "hold_hours": 120.0,
+      "account_age_days": 1357,
+      "cover_level": 0.49626883973530184
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "CARD",
+      "n_cycles": 11,
+      "amount_aed": 111693.33697892427,
+      "hold_hours": 97.33458756354065,
+      "account_age_days": 238,
+      "cover_level": 0.32217012130441786
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "EXCHANGE_HOUSE",
+      "n_cycles": 3,
+      "amount_aed": 13039.427642150587,
+      "hold_hours": 17.86970449681058,
+      "account_age_days": 2175,
+      "cover_level": 0.5656230529374942
+    },
+    {
+      "typology": "rapid_pass_through",
+      "exit_channel": "VA_RAMP",
+      "n_cycles": 6,
+      "amount_aed": 62523.12421625488,
+      "hold_hours": 55.50212809607852,
+      "account_age_days": 2132,
+      "cover_level": 0.504970828061384
+    }
+  ]
+}

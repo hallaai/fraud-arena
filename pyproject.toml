@@ -1,0 +1,15 @@
+[project]
+name = "fraud-arena"
+version = "0.0.1"
+description = "Explainable fraud & AML monitoring for the UAE banking system: red-vs-blue agent self-play, an evidence-ledger investigator, and a transaction foundation model, built on fully synthetic data."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pandas>=2.0", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["sim", "arena", "investigator"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

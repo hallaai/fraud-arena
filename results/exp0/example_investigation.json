@@ -1,0 +1,22 @@
+{
+  "chain_ok": true,
+  "n_claims": 6,
+  "n_verified": 4,
+  "citation_validity": 0.6666666666666666,
+  "rejected": [
+    {
+      "text": "The customer also wired AED 2,000,000 to a sanctioned entity.",
+      "why": "cites a record that no tool returned"
+    },
+    {
+      "text": "Total inbound was AED 1.00.",
+      "why": "sum=342628.86 vs claimed 1.00"
+    }
+  ],
+  "verified_claims": [
+    "Account is held by a 'salaried_expat' customer at Bank F, Sharjah, open for 40 days.",
+    "Received AED 342,628.86 across 6 credits.",
+    "Sent AED 332,350.00 out via exchange houses, virtual-asset ramps or SWIFT (6 debits).",
+    "6 debits left within 24 hours of a matching credit (AED 332,350.00 passed through)."
+  ]
+}

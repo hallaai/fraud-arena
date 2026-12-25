@@ -1,0 +1,117 @@
+[
+  {
+    "round": 0,
+    "novel": {
+      "recall": 0.11428571428571428,
+      "value_recall": 0.09866627146730984,
+      "rules_recall": 0.5428571428571428
+    },
+    "random": {
+      "recall": 0.4666666666666667,
+      "value_recall": 0.48295878953708804,
+      "rules_recall": 0.28888888888888886
+    },
+    "heldout_app_scam": {
+      "recall": 0.4166666666666667,
+      "value_recall": 0.35255327399167896,
+      "rules_recall": 0.2
+    },
+    "per_typology": {
+      "structuring": 0.08333333333333333,
+      "mule_fan_in_out": 0.17391304347826086,
+      "rapid_pass_through": 0.13043478260869565
+    }
+  },
+  {
+    "round": 1,
+    "novel": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.5555555555555556
+    },
+    "random": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.28888888888888886
+    },
+    "heldout_app_scam": {
+      "recall": 0.9833333333333333,
+      "value_recall": 0.9953554634300342,
+      "rules_recall": 0.13333333333333333
+    },
+    "per_typology": {
+      "structuring": 1.0,
+      "mule_fan_in_out": 1.0,
+      "rapid_pass_through": 1.0
+    }
+  },
+  {
+    "round": 2,
+    "novel": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.6111111111111112
+    },
+    "random": {
+      "recall": 0.9888888888888889,
+      "value_recall": 0.9942612464741561,
+      "rules_recall": 0.2777777777777778
+    },
+    "heldout_app_scam": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.21666666666666667
+    },
+    "per_typology": {
+      "structuring": 1.0,
+      "mule_fan_in_out": 1.0,
+      "rapid_pass_through": 1.0
+    }
+  },
+  {
+    "round": 3,
+    "novel": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.4647887323943662
+    },
+    "random": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.25555555555555554
+    },
+    "heldout_app_scam": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.21666666666666667
+    },
+    "per_typology": {
+      "structuring": 1.0,
+      "mule_fan_in_out": 1.0,
+      "rapid_pass_through": 1.0
+    }
+  },
+  {
+    "round": 4,
+    "novel": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.5
+    },
+    "random": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.28888888888888886
+    },
+    "heldout_app_scam": {
+      "recall": 1.0,
+      "value_recall": 1.0,
+      "rules_recall": 0.13333333333333333
+    },
+    "per_typology": {
+      "structuring": 1.0,
+      "mule_fan_in_out": 1.0,
+      "rapid_pass_through": 1.0
+    }
+  }
+]
