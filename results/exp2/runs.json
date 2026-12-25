@@ -1,0 +1,872 @@
+[
+  {
+    "seed": 100,
+    "n_tx": 1299783,
+    "n_nodes": 8566,
+    "n_schemes": 473,
+    "gbt_node": {
+      "random": {
+        "recall": 0.9397590361445783,
+        "value_recall": 0.951114135098288,
+        "ap": 0.984185020592349,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8928571428571429,
+          "structuring": 0.9333333333333333
+        }
+      },
+      "adaptive": {
+        "recall": 0.4782608695652174,
+        "value_recall": 0.39198910976333634,
+        "ap": 0.9746091238164925,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.25,
+          "structuring": 0.25
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.968847646521256,
+        "n": 54,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.7741935483870968,
+        "value_recall": 0.7823914165450108,
+        "ap": 0.816489007170464,
+        "n": 31,
+        "per_typology": {
+          "app_scam": 0.7741935483870968
+        }
+      }
+    },
+    "gbt_agg1": {
+      "random": {
+        "recall": 0.9397590361445783,
+        "value_recall": 0.951114135098288,
+        "ap": 0.9773849395648505,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8928571428571429,
+          "structuring": 0.9333333333333333
+        }
+      },
+      "adaptive": {
+        "recall": 0.4782608695652174,
+        "value_recall": 0.3945284235129432,
+        "ap": 0.9701023863337601,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.25,
+          "structuring": 0.25
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9665322399999937,
+        "n": 54,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.7741935483870968,
+        "value_recall": 0.7823914165450108,
+        "ap": 0.8012666003047909,
+        "n": 31,
+        "per_typology": {
+          "app_scam": 0.7741935483870968
+        }
+      }
+    },
+    "sage2": {
+      "random": {
+        "recall": 0.9759036144578314,
+        "value_recall": 0.9728789438205037,
+        "ap": 0.9877672517999313,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.9642857142857143,
+          "structuring": 0.9666666666666667
+        }
+      },
+      "adaptive": {
+        "recall": 0.5362318840579711,
+        "value_recall": 0.387000199293245,
+        "ap": 0.9113288429171527,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.4375
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9702220322653087,
+        "n": 54,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8064516129032258,
+        "value_recall": 0.7995936207588195,
+        "ap": 0.8191619592288546,
+        "n": 31,
+        "per_typology": {
+          "app_scam": 0.8064516129032258
+        }
+      }
+    },
+    "sage3": {
+      "random": {
+        "recall": 0.963855421686747,
+        "value_recall": 0.9670113525408441,
+        "ap": 0.9884890063906232,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.9642857142857143,
+          "structuring": 0.9333333333333333
+        }
+      },
+      "adaptive": {
+        "recall": 0.5217391304347826,
+        "value_recall": 0.3820390134255848,
+        "ap": 0.9286193291413871,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.3958333333333333
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9629867242885213,
+        "n": 54,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8064516129032258,
+        "value_recall": 0.7995936207588195,
+        "ap": 0.8166027955381425,
+        "n": 31,
+        "per_typology": {
+          "app_scam": 0.8064516129032258
+        }
+      }
+    }
+  },
+  {
+    "seed": 101,
+    "n_tx": 1294547,
+    "n_nodes": 8468,
+    "n_schemes": 470,
+    "gbt_node": {
+      "random": {
+        "recall": 0.9629629629629629,
+        "value_recall": 0.9683376422658491,
+        "ap": 0.9673703833879895,
+        "n": 81,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 1.0,
+          "structuring": 0.9
+        }
+      },
+      "adaptive": {
+        "recall": 0.47101449275362317,
+        "value_recall": 0.3641133448484957,
+        "ap": 0.952859739297073,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.25
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9713231575988109,
+        "n": 54,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.896551724137931,
+        "value_recall": 0.8873157530500079,
+        "ap": 0.8993067121944335,
+        "n": 29,
+        "per_typology": {
+          "app_scam": 0.896551724137931
+        }
+      }
+    },
+    "gbt_agg1": {
+      "random": {
+        "recall": 0.9629629629629629,
+        "value_recall": 0.9683376422658491,
+        "ap": 0.9560501548965326,
+        "n": 81,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 1.0,
+          "structuring": 0.9
+        }
+      },
+      "adaptive": {
+        "recall": 0.4782608695652174,
+        "value_recall": 0.3665939377823259,
+        "ap": 0.9600989188968261,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.2708333333333333
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9626775894515277,
+        "n": 54,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.896551724137931,
+        "value_recall": 0.8873157530500079,
+        "ap": 0.894732829802906,
+        "n": 29,
+        "per_typology": {
+          "app_scam": 0.896551724137931
+        }
+      }
+    },
+    "sage2": {
+      "random": {
+        "recall": 0.9629629629629629,
+        "value_recall": 0.9683376422658491,
+        "ap": 0.959869825163529,
+        "n": 81,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 1.0,
+          "structuring": 0.9
+        }
+      },
+      "adaptive": {
+        "recall": 0.5579710144927537,
+        "value_recall": 0.42199595542551493,
+        "ap": 0.9492013448614012,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.25,
+          "structuring": 0.4791666666666667
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.961895464659419,
+        "n": 54,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8620689655172413,
+        "value_recall": 0.8399614073278288,
+        "ap": 0.8509928217607738,
+        "n": 29,
+        "per_typology": {
+          "app_scam": 0.8620689655172413
+        }
+      }
+    },
+    "sage3": {
+      "random": {
+        "recall": 0.9506172839506173,
+        "value_recall": 0.9420113620709241,
+        "ap": 0.9593482750645769,
+        "n": 81,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.9642857142857143,
+          "structuring": 0.9
+        }
+      },
+      "adaptive": {
+        "recall": 0.5362318840579711,
+        "value_recall": 0.387000199293245,
+        "ap": 0.9273948157088083,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.4375
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9698660317348781,
+        "n": 54,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8620689655172413,
+        "value_recall": 0.8399614073278288,
+        "ap": 0.8748344810731128,
+        "n": 29,
+        "per_typology": {
+          "app_scam": 0.8620689655172413
+        }
+      }
+    }
+  },
+  {
+    "seed": 102,
+    "n_tx": 1292631,
+    "n_nodes": 8542,
+    "n_schemes": 481,
+    "gbt_node": {
+      "random": {
+        "recall": 0.9397590361445783,
+        "value_recall": 0.9312036119513966,
+        "ap": 0.972639155558706,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8518518518518519,
+          "structuring": 0.9666666666666667
+        }
+      },
+      "adaptive": {
+        "recall": 0.47101449275362317,
+        "value_recall": 0.35736695486310466,
+        "ap": 0.9782084121721203,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.25
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9516646421707547,
+        "n": 53,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8717948717948718,
+        "value_recall": 0.8839782677396979,
+        "ap": 0.8744071863837382,
+        "n": 39,
+        "per_typology": {
+          "app_scam": 0.8717948717948718
+        }
+      }
+    },
+    "gbt_agg1": {
+      "random": {
+        "recall": 0.927710843373494,
+        "value_recall": 0.9280955659351813,
+        "ap": 0.9676846770476001,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8518518518518519,
+          "structuring": 0.9333333333333333
+        }
+      },
+      "adaptive": {
+        "recall": 0.463768115942029,
+        "value_recall": 0.34779663737171423,
+        "ap": 0.9809149710959826,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.20833333333333334,
+          "structuring": 0.25
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9355058568304372,
+        "n": 53,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8717948717948718,
+        "value_recall": 0.8839782677396979,
+        "ap": 0.8748769830100085,
+        "n": 39,
+        "per_typology": {
+          "app_scam": 0.8717948717948718
+        }
+      }
+    },
+    "sage2": {
+      "random": {
+        "recall": 0.927710843373494,
+        "value_recall": 0.9280955659351813,
+        "ap": 0.9727696724120487,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8518518518518519,
+          "structuring": 0.9333333333333333
+        }
+      },
+      "adaptive": {
+        "recall": 0.5362318840579711,
+        "value_recall": 0.4142416109749394,
+        "ap": 0.9340299923285178,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.25,
+          "structuring": 0.4166666666666667
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9745179435126379,
+        "n": 53,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8974358974358975,
+        "value_recall": 0.8986037204097006,
+        "ap": 0.9003753837317411,
+        "n": 39,
+        "per_typology": {
+          "app_scam": 0.8974358974358975
+        }
+      }
+    },
+    "sage3": {
+      "random": {
+        "recall": 0.927710843373494,
+        "value_recall": 0.9280955659351813,
+        "ap": 0.9770263369919298,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8518518518518519,
+          "structuring": 0.9333333333333333
+        }
+      },
+      "adaptive": {
+        "recall": 0.5434782608695652,
+        "value_recall": 0.4206378298936665,
+        "ap": 0.9523203110022316,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.2708333333333333,
+          "structuring": 0.4166666666666667
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9764314088113366,
+        "n": 53,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8974358974358975,
+        "value_recall": 0.8986037204097006,
+        "ap": 0.9121729271909919,
+        "n": 39,
+        "per_typology": {
+          "app_scam": 0.8974358974358975
+        }
+      }
+    }
+  },
+  {
+    "seed": 103,
+    "n_tx": 1304347,
+    "n_nodes": 8596,
+    "n_schemes": 478,
+    "gbt_node": {
+      "random": {
+        "recall": 0.9310344827586207,
+        "value_recall": 0.9321403429852063,
+        "ap": 0.9913667318193929,
+        "n": 87,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8620689655172413,
+          "structuring": 0.9333333333333333
+        }
+      },
+      "adaptive": {
+        "recall": 0.4782608695652174,
+        "value_recall": 0.3657850785824985,
+        "ap": 0.9823723955504057,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.2708333333333333
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9826866658686197,
+        "n": 56,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8620689655172413,
+        "value_recall": 0.8816647149857956,
+        "ap": 0.8748088839292967,
+        "n": 29,
+        "per_typology": {
+          "app_scam": 0.8620689655172413
+        }
+      }
+    },
+    "gbt_agg1": {
+      "random": {
+        "recall": 0.9310344827586207,
+        "value_recall": 0.9321403429852063,
+        "ap": 0.9909531693864052,
+        "n": 87,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8620689655172413,
+          "structuring": 0.9333333333333333
+        }
+      },
+      "adaptive": {
+        "recall": 0.5072463768115942,
+        "value_recall": 0.37817947634367455,
+        "ap": 0.9818511137105249,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.25,
+          "structuring": 0.3333333333333333
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9786258965016232,
+        "n": 56,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8275862068965517,
+        "value_recall": 0.8428429587621842,
+        "ap": 0.8651419844363155,
+        "n": 29,
+        "per_typology": {
+          "app_scam": 0.8275862068965517
+        }
+      }
+    },
+    "sage2": {
+      "random": {
+        "recall": 0.9310344827586207,
+        "value_recall": 0.9323288515678206,
+        "ap": 0.9865912814343526,
+        "n": 87,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8275862068965517,
+          "structuring": 0.9666666666666667
+        }
+      },
+      "adaptive": {
+        "recall": 0.5434782608695652,
+        "value_recall": 0.38956954339874333,
+        "ap": 0.9502042308092431,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.4583333333333333
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9684203675150765,
+        "n": 56,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8275862068965517,
+        "value_recall": 0.8428429587621842,
+        "ap": 0.8566024719260075,
+        "n": 29,
+        "per_typology": {
+          "app_scam": 0.8275862068965517
+        }
+      }
+    },
+    "sage3": {
+      "random": {
+        "recall": 0.9310344827586207,
+        "value_recall": 0.9413871947486525,
+        "ap": 0.9850585936134801,
+        "n": 87,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.8275862068965517,
+          "structuring": 0.9666666666666667
+        }
+      },
+      "adaptive": {
+        "recall": 0.5579710144927537,
+        "value_recall": 0.4003575958606336,
+        "ap": 0.9757303168095643,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.25,
+          "structuring": 0.4791666666666667
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9580559916318132,
+        "n": 56,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8620689655172413,
+        "value_recall": 0.8816647149857956,
+        "ap": 0.8696823041959526,
+        "n": 29,
+        "per_typology": {
+          "app_scam": 0.8620689655172413
+        }
+      }
+    }
+  },
+  {
+    "seed": 104,
+    "n_tx": 1289639,
+    "n_nodes": 8580,
+    "n_schemes": 482,
+    "gbt_node": {
+      "random": {
+        "recall": 0.9036144578313253,
+        "value_recall": 0.9295423085446444,
+        "ap": 0.9843132120256054,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.9310344827586207,
+          "structuring": 0.8
+        }
+      },
+      "adaptive": {
+        "recall": 0.4782608695652174,
+        "value_recall": 0.432397424378778,
+        "ap": 0.9693951498142092,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.3125,
+          "structuring": 0.1875
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9266958782918077,
+        "n": 55,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.8157894736842105,
+        "value_recall": 0.8279956262991166,
+        "ap": 0.8383747466198848,
+        "n": 38,
+        "per_typology": {
+          "app_scam": 0.8157894736842105
+        }
+      }
+    },
+    "gbt_agg1": {
+      "random": {
+        "recall": 0.9036144578313253,
+        "value_recall": 0.9295423085446444,
+        "ap": 0.9770923807907864,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.9310344827586207,
+          "structuring": 0.8
+        }
+      },
+      "adaptive": {
+        "recall": 0.4492753623188406,
+        "value_recall": 0.35245247231811533,
+        "ap": 0.9726036450353815,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.1875
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9109154229050814,
+        "n": 55,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.7894736842105263,
+        "value_recall": 0.8091608940787991,
+        "ap": 0.8262212885127276,
+        "n": 38,
+        "per_typology": {
+          "app_scam": 0.7894736842105263
+        }
+      }
+    },
+    "sage2": {
+      "random": {
+        "recall": 0.9518072289156626,
+        "value_recall": 0.9672151076998233,
+        "ap": 0.9864457411511659,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.9655172413793104,
+          "structuring": 0.9
+        }
+      },
+      "adaptive": {
+        "recall": 0.5289855072463768,
+        "value_recall": 0.3846984526496791,
+        "ap": 0.9398627758633372,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.22916666666666666,
+          "structuring": 0.4166666666666667
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9596412819042521,
+        "n": 55,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.9210526315789473,
+        "value_recall": 0.9253983987036655,
+        "ap": 0.9115928945602088,
+        "n": 38,
+        "per_typology": {
+          "app_scam": 0.9210526315789473
+        }
+      }
+    },
+    "sage3": {
+      "random": {
+        "recall": 0.9518072289156626,
+        "value_recall": 0.9672151076998233,
+        "ap": 0.9893391668616766,
+        "n": 83,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.9655172413793104,
+          "structuring": 0.9
+        }
+      },
+      "adaptive": {
+        "recall": 0.5362318840579711,
+        "value_recall": 0.3934471704821393,
+        "ap": 0.9512925155707384,
+        "n": 138,
+        "per_typology": {
+          "mule_fan_in_out": 1.0,
+          "rapid_pass_through": 0.25,
+          "structuring": 0.4166666666666667
+        }
+      },
+      "netcam": {
+        "recall": 1.0,
+        "value_recall": 1.0,
+        "ap": 0.9684339176140226,
+        "n": 55,
+        "per_typology": {
+          "mule_fan_in_out": 1.0
+        }
+      },
+      "app_scam": {
+        "recall": 0.9210526315789473,
+        "value_recall": 0.9253983987036655,
+        "ap": 0.9182562530715415,
+        "n": 38,
+        "per_typology": {
+          "app_scam": 0.9210526315789473
+        }
+      }
+    }
+  }
+]

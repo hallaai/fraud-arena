@@ -158,13 +158,22 @@ section.dark .disp{color:#9fb0c6}
 .bars .v{text-align:right;color:var(--ink-2)}
 @media (max-width:600px){.bars .row{grid-template-columns:130px 1fr 46px;font-size:11.5px}}
 .formula{font:500 14px var(--mono);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 0;color:var(--ink)}
+
+.ci .row{display:grid;grid-template-columns:240px 1fr 90px;gap:12px;align-items:center;margin:10px 0;font:13.5px var(--sans)}
+.ci .track{position:relative;height:22px;background:var(--paper);border-radius:6px}
+.ci .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.ci .whisk{position:absolute;top:4px;bottom:4px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.ci .whisk:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--ink)}
+.ci .v{font:500 13px var(--mono);text-align:right}
+@media (max-width:640px){.ci .row{grid-template-columns:1fr 70px}.ci .row>span:first-child{grid-column:1/-1}}
+.typo td.cell{min-width:70px}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top">Fraud Arena</a>
   <div class="links">
-    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#ml">The ML</a><a href="#investigator">Investigator</a><a href="#limits">Limits</a>
+    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#gnn">GNN</a><a href="#ml">The ML</a><a href="#investigator">Investigator</a><a href="#limits">Limits</a>
     <a class="gh" href="https://github.com/hallaai/fraud-arena">GitHub →</a>
   </div>
 </div></nav>
@@ -235,6 +244,33 @@ section.dark .disp{color:#9fb0c6}
     <div class="big">100%</div>
     <div><h3>of the schemes that still evade hide behind general trading companies</h3>
     <p>Mule networks are caught every time. What survives is single-account pass-through and structuring behind high-turnover trading firms: the profile of trade-based money laundering, the UAE's known exposure. Next step: peer-group baselines for trading companies and trade-document consistency checks.</p></div>
+  </div>
+</div></section>
+
+<section id="gnn"><div class="wrap">
+  <div class="eyebrow">Experiment 2 · 5 seeds · 95% confidence intervals</div>
+  <h2>A learned graph network catches more of what adapts</h2>
+  <p class="sub">Every scheme lives in one shared bank of 6,000 customers (~1.3M transactions per seed). Models learn only from known, naive typologies, then face the adaptive attacker's schemes. Same 1% alert budget for all.</p>
+  <div class="card">
+    <div class="k">Adaptive attacks caught</div>
+    <div class="ci" id="cibars"></div>
+    <p class="note" style="margin-top:6px">Bars: mean over 5 seeds. Whiskers: 95% confidence interval. Paired gain of GraphSAGE over boosting: <b>+6.5 pp ± 1.7</b>, positive on every seed.</p>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <div class="k">Where the gain comes from</div>
+      <div class="tablewrap" style="border:none;padding:0"><table class="typo" id="typo"></table></div>
+      <p class="note">Mule networks are caught by every model, even with maximal camouflage. The GNN's whole gain is on structuring. Rapid pass-through behind trading companies stays a blind spot for all four.</p>
+    </div>
+    <div class="card">
+      <div class="k">What we learned</div>
+      <ul class="clean">
+        <li><b>Learned beats hand-made.</b> Fixed neighbour averages add +0.0 pp. A GraphSAGE that learns what to look at adds +6.5 pp.</li>
+        <li><b>Two hops are enough.</b> A third adds nothing.</li>
+        <li><b>The Experiment 1 "graph gain" was noise.</b> Multiple seeds caught it.</li>
+        <li><b>Structure can't fix trade.</b> Single accounts whose counterparties sit outside the bank need peer groups and trade data, not more graph.</li>
+      </ul>
+    </div>
   </div>
 </div></section>
 
@@ -401,6 +437,21 @@ let rt; window.addEventListener("resize",()=>{clearTimeout(rt); rt=setTimeout(()
   const imp = DATA.importance.slice(0,10), max = imp[0].ap_drop;
   const nice = {n_out:"debits count",salary_share_in:"WPS salary share",sum_out:"AED out",nbr_count:"counterparties (graph)",out_in_ratio:"out ÷ in",max_over_median:"max ÷ median",account_age_days:"account age",near_threshold_share:"just below threshold",risky_exit_share:"risky exits",n_cash_deposits:"cash deposits",sum_in:"AED in",nbr_mean_n_in:"counterparties' credits (graph)"};
   document.getElementById("bars").innerHTML = imp.map(r=>`<div class="row"><span>${nice[r.feature]||r.feature}</span><div class="bar ${r.feature.startsWith('nbr')||r.feature==='two_hop_senders'?'g':''}" style="width:${Math.max(1.5,100*r.ap_drop/max)}%"></div><span class="v">${r.ap_drop.toFixed(3)}</span></div>`).join("");
+})();
+
+
+(function(){
+  const S = DATA.exp2.summary, names = {gbt_node:"Boosting · account features",gbt_agg1:"Boosting · + fixed neighbour averages",sage2:"GraphSAGE · 2 hops (learned)",sage3:"GraphSAGE · 3 hops (learned)"};
+  const col = {gbt_node:"#9aa7b8",gbt_agg1:"#c8a96a",sage2:"#1f5fa8",sage3:"#6fa3d8"};
+  const lo = 0.3, hi = 0.7, pct = v => 100*(v-lo)/(hi-lo);
+  document.getElementById("cibars").innerHTML = Object.keys(names).map(m=>{ const r=S[m].adaptive.recall;
+    return `<div class="row"><span>${names[m]}</span><div class="track"><div class="fill" style="width:${pct(r.mean)}%;background:${col[m]}"></div><div class="whisk" style="left:${pct(r.mean-r.ci95)}%;width:${pct(r.mean+r.ci95)-pct(r.mean-r.ci95)}%"></div></div><span class="v">${(r.mean*100).toFixed(1)}%</span></div>`; }).join("") +
+    `<div class="row" style="margin-top:0"><span></span><div style="display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)"><span>30%</span><span>40%</span><span>50%</span><span>60%</span><span>70%</span></div><span></span></div>`;
+  const typ = [["mule_fan_in_out","Mule networks"],["structuring","Structuring"],["rapid_pass_through","Pass-through (trading cos)"]];
+  const color = v => `hsl(${Math.max(0,(v-0.2)/0.8)*120},60%,86%)`;
+  let t = `<tr><th></th><th style="text-align:center">Boost</th><th style="text-align:center">+avg</th><th style="text-align:center">SAGE-2</th><th style="text-align:center">SAGE-3</th></tr>`;
+  typ.forEach(([k,l])=>{ t += `<tr><td>${l}</td>${["gbt_node","gbt_agg1","sage2","sage3"].map(m=>{const v=S[m].adaptive.per_typology[k];return `<td class="cell" style="background:${color(v)}">${Math.round(v*100)}%</td>`}).join("")}</tr>`; });
+  document.getElementById("typo").innerHTML = t;
 })();
 
 // ===== original skyline (procedural; no real buildings are reproduced) =====

@@ -94,6 +94,7 @@ pytest                                                   # ledger + checker test
 python -m arena.loop --rounds 4 --n-accounts 3000        # Experiment 0 (~1.5 min, CPU)
 python -m arena.exp1 --red v1 --blue graph               # one arm of Experiment 1 (~6 min)
 python -m arena.exp1_report                              # cross-evaluation of all 4 arms
+pip install torch && python -m arena.exp2 --seeds 5      # Experiment 2: learned GNN vs boosting (~5 min)
 ```
 
 ## Project page
@@ -137,12 +138,22 @@ One **account** over a 90-day window. A scheme counts as caught if **any** of it
 
 **13 graph features** (1-hop, GraphSAGE-style mean/max over counterparties): `nbr_count`, `nbr_young_share` (neighbours ≤ 90 days old), neighbour means of age, pass-through, risky-exit share, out/in ratio, salary share, distinct senders and credits, `nbr_max_pass_through_24h`, `nbr_min_account_age_days`, `two_hop_senders`.
 
+**The same features in plain words, by group:**
+- **Volume.** How many credits and debits, for how much, and how much left relative to what came in. A normal customer receives a salary and spends it gradually; a mule receives money and almost all of it leaves.
+- **Speed.** The share of money that left within 24 hours of arriving. Pass-through is the classic mule signature.
+- **Splitting (structuring).** How many cash deposits, and what share of amounts sit just below the reporting threshold. Five deposits in a row just under the threshold is structuring.
+- **Where money goes.** The share that left via exchange houses, virtual-asset ramps or SWIFT abroad.
+- **Counterparties.** From how many different people money arrives, to how many it goes, and what share of credits come from senders who just added this account as a new payee. A young account suddenly receiving transfers from a dozen strangers is typical of collecting money from scam victims.
+- **Profile.** Account age, the share of inflow that is salary, and how far the largest transfer stands out from normal amounts. A payroll account with years of history looks calm; a fresh account with one huge transfer does not.
+- **Graph variant.** The same questions asked about the account's neighbours: how young their accounts are and whether they pass money straight through.
+
 **Ownership rule:** a transaction counts for an account only if that account generated it or it is part of a scheme. This keeps features identical whether an account is simulated alone or in the full world. Without it, labels leaked (see `results/exp1/RESULTS.md`).
 
 ### Model
 - `HistGradientBoostingClassifier` (scikit-learn): 250 iterations, learning rate 0.08.
 - **Training data:** 70% of normal customers plus every attack seen so far (textbook cases in round 0, then each round's red schemes). Attacks are re-weighted to 20% of the normal mass to handle extreme class imbalance.
 - **Alert threshold:** the 99th percentile of scores on the other 30% of normal customers, i.e. a fixed **1% alert budget**, how banks actually operate. Strict `>` comparison: score ties at the threshold once inflated recall to 100%.
+- **Learned GNN** (Experiment 2): directed GraphSAGE in PyTorch. Separate weights aggregate senders and receivers, 2 or 3 hops, 64 hidden units, skip connection to raw features, full-batch training on the shared transaction graph. Same 1% alert budget.
 - **Rules baseline** (Experiment 0): three legacy-style scenarios (structuring, rapid pass-through, young account with many senders).
 
 ### Attacker search
@@ -194,14 +205,22 @@ Permutation importance for the final v1/graph defender (`results/exp1/feature_im
 | # | Next step | Why | Success looks like |
 |---|---|---|---|
 | 1 | **Peer-group baselines for trading companies**: compare each company with similar companies (sector, size, corridor), not with all customers | Every surviving scheme hides behind a trading company | Adaptive-attack recall rises well above 80% at the same 1% alert budget |
-| 2 | **5+ seeds with confidence intervals** for every arm | One run cannot prove a 3-point difference | Graph-vs-node and v0-vs-v1 gaps reported with 95% CIs |
+| 2 | **5+ seeds with confidence intervals** for every arm (done for Experiment 2) | One run cannot prove a 3-point difference | Graph-vs-node and v0-vs-v1 gaps reported with 95% CIs |
 | 3 | **Trade signals**: synthetic invoices and shipments, price and quantity consistency, counterparty-country risk | Trade-based laundering is invisible in payments alone | The trading-company blind spot shrinks on the coverage map |
-| 4 | **Learned GNN** (PyG) instead of fixed 1-hop aggregation | Multi-hop layering and shared counterparties | Beats the aggregation baseline on mule and layering schemes |
+| 4 | **Learned GNN**: done in Experiment 2 (directed GraphSAGE, +6.5 pp on adaptive attacks). Next: self-play with the GNN as defender, and inductive scoring of new accounts | An attacker must be tested against the GNN itself | Gain holds when the attacker adapts to the GNN |
 | 5 | **LLM strategist for red**, run head-to-head against the evolutionary search | Test whether language-model planning finds new evasion families | New evasions that evolution did not find, still parameter-only (see `docs/safety.md`) |
 | 6 | **Transaction foundation model**: pre-train on event sequences, feed embeddings to blue and per-event attributions to the investigator | Track 1 of the plan; strongest signal in the literature | Higher AP than hand-crafted features; attributions cited in reports |
 | 7 | **Bank pilot inside the perimeter**: replay historical cases, measure transfer from synthetic to real | The only proof that matters | Arena-hardened model beats the incumbent on historical cases with an analyst-reviewed sample |
 
 ## Latest results
+
+**Experiment 2** (learned graph neural network vs gradient boosting; 5 seeds, 6,000 customers + ~475 schemes, ~1.3M transactions per seed):
+- A learned directed **GraphSAGE** (2 hops) catches **+6.5 pp more adaptive attacks** than gradient boosting (paired 95% CI ±1.7, positive on all 5 seeds). Fixed 1-hop aggregates add **nothing** (+0.0 ± 2.6), so the small gain in Experiment 1 was noise.
+- The gain comes from **structuring** (24% → 44%), not from mule networks, which every model already catches 100% of, even with maximal camouflage. A third hop adds nothing.
+- **The trading-company blind spot survives every model** (~24% caught). Graph structure cannot fix it; peer-group baselines and trade signals are next.
+- Replication: models trained on known typologies catch **47.5% ± 0.5%** of adaptive attacks.
+
+Details: [`results/exp2/RESULTS.md`](results/exp2/RESULTS.md).
 
 **Experiment 1** (adaptive attackers vs graph-aware defenders, synthetic UAE bank, 3,000 customers, 511k transactions):
 - An adaptive attacker that sees risk scores, chooses its cover account type and camouflages mule networks keeps **20–30%** of schemes undetected even after 5 rounds of retraining. A naive attacker is caught ~100% of the time.
