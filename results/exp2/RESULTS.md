@@ -1,5 +1,7 @@
 # Experiment 2: does a learned graph neural network beat gradient boosting?
 
+> **Correction after ablation (Experiment 2b, below):** the +6.5 pp gain is real, but it comes from the *neural model class*, not from the graph. The same network with no graph at all gains +7.1 pp. Findings 1–2 below are superseded by 2b.
+
 **Question.** In Experiment 1, fixed 1-hop graph aggregates added ~3 percentage points on a single seed, which was not significant. Does a *learned* GNN that looks 2–3 hops into the transaction graph do better, and where?
 
 ## Setup
@@ -63,3 +65,37 @@ Reproduce: `python -m arena.exp2 --seeds 5` (about 5 minutes on 2 CPUs; needs `t
 - The adaptive pools were evolved against gradient boosting in Experiment 1, not against the GNN. An attacker adapting to the GNN is the next step (self-play with the GNN as blue).
 - The GNN is transductive (one graph per seed). Production needs inductive scoring of new accounts, which GraphSAGE supports, but we did not test it here.
 - Synthetic data; prevalence of scheme accounts in the graph (~30%) is far higher than in a real bank.
+
+
+## Experiment 2b: ablation. Why does the neural network gain on structuring?
+
+Same 5 worlds and schemes. Two extra variants of the same DirSAGE network:
+- **mlp**: all graph edges removed (a plain neural network on account features)
+- **sage_rewired**: a randomly rewired graph (each account keeps its number of counterparties, but who they are is shuffled)
+
+Run: `python -m arena.exp2_ablation --seeds 5` → `ablation.json`, `ablation_summary.json`.
+
+| Model | Adaptive attacks caught | Structuring caught | Paired gain vs boosting |
+|---|---|---|---|
+| gbt_node (trees) | 47.5% | 24% | — |
+| **mlp (no graph)** | **54.6%** | **46%** | **+7.1 ± 1.2 pp** |
+| sage_rewired (random graph) | 53.6% | 43% | +6.1 ± 0.8 pp |
+| sage_real (real graph) | 54.1% | 44% | +6.5 ± 1.7 pp |
+
+**Graph structure adds nothing measurable.** Real graph, random graph and no graph perform the same within error bars.
+
+**Mechanism: trees learned a shortcut, the neural net generalised.** We split the 240 adaptive structuring schemes (5 seeds) by outcome:
+
+| Outcome | Schemes | Typical cover account | Median payroll share of inflow | Median account age |
+|---|---|---|---|---|
+| caught by trees | 58 | students, SMEs, salaried expats, HNW | 0.11 | 864 days |
+| **caught only by the neural net** | **55** | **48 of 55 high-net-worth customers** | **0.75** | **1,576 days** |
+| missed by both | 127 | **127 of 127 general trading companies** | 0.00 | 323 days |
+
+Every structuring example in training came from an account **with no payroll** (`salary_share_in` = 0 in all training cases). Gradient boosting learned "structuring ⇒ no salary". When the adaptive attacker hid structuring behind long-standing, salaried high-net-worth customers, the trees routed those accounts down the "normal" branch. The neural network extrapolates more smoothly and still reacted to repeated cash just below the threshold.
+
+**Takeaways**
+1. The honest headline is *"a model class that generalises better beyond its training data catches 7 pp more adaptive attacks"*, not *"graph neural networks win"*. Without the ablation we would have published the wrong claim.
+2. Practical fixes: train on varied cover profiles (augment known typologies across personas), or ensemble trees with a neural model.
+3. Add a graph only where attacks are relational **and** account features don't already catch them. Here mule networks were already at 100%.
+4. The trading-company blind spot is untouched by every model: all 127 schemes missed by everyone hid there.

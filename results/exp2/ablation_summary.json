@@ -1,0 +1,119 @@
+{
+  "gbt_node": {
+    "adaptive": {
+      "mean": 0.47536231884057967,
+      "ci95": 0.004927379366642125
+    },
+    "structuring": {
+      "mean": 0.24166666666666664,
+      "ci95": 0.03922447506907445
+    },
+    "diff_vs_gbt": {
+      "mean": 0.0,
+      "ci95": 0.0
+    }
+  },
+  "mlp": {
+    "adaptive": {
+      "mean": 0.5463768115942029,
+      "ci95": 0.013643295676199783
+    },
+    "structuring": {
+      "mean": 0.4625,
+      "ci95": 0.04249864703728816
+    },
+    "diff_vs_gbt": {
+      "mean": 0.07101449275362318,
+      "ci95": 0.011729509029051096
+    }
+  },
+  "sage_rewired": {
+    "adaptive": {
+      "mean": 0.5362318840579711,
+      "ci95": 0.0063612194091502835
+    },
+    "structuring": {
+      "mean": 0.4291666666666667,
+      "ci95": 0.014166215679096034
+    },
+    "diff_vs_gbt": {
+      "mean": 0.06086956521739133,
+      "ci95": 0.008046376811594215
+    }
+  },
+  "sage_real": {
+    "adaptive": {
+      "mean": 0.5405797101449276,
+      "ci95": 0.01364329567619981
+    },
+    "structuring": {
+      "mean": 0.4416666666666667,
+      "ci95": 0.033722338458521975
+    },
+    "diff_vs_gbt": {
+      "mean": 0.06521739130434785,
+      "ci95": 0.01683020459172896
+    }
+  },
+  "structuring_breakdown": {
+    "by_group_and_cover": {
+      "emirati_retail": {
+        "both_missed": 0,
+        "gbt_caught": 4,
+        "nn_only": 1
+      },
+      "general_trading_co": {
+        "both_missed": 127,
+        "gbt_caught": 2,
+        "nn_only": 6
+      },
+      "high_net_worth": {
+        "both_missed": 0,
+        "gbt_caught": 17,
+        "nn_only": 48
+      },
+      "salaried_expat": {
+        "both_missed": 0,
+        "gbt_caught": 10,
+        "nn_only": 0
+      },
+      "sme_owner": {
+        "both_missed": 0,
+        "gbt_caught": 10,
+        "nn_only": 0
+      },
+      "student": {
+        "both_missed": 0,
+        "gbt_caught": 15,
+        "nn_only": 0
+      }
+    },
+    "medians": {
+      "f_salary_share_in": {
+        "both_missed": 0.0,
+        "gbt_caught": 0.11,
+        "nn_only": 0.752
+      },
+      "account_age_days": {
+        "both_missed": 323.0,
+        "gbt_caught": 864.0,
+        "nn_only": 1576.0
+      },
+      "n_splits": {
+        "both_missed": 3.0,
+        "gbt_caught": 4.0,
+        "nn_only": 3.0
+      },
+      "gap_days": {
+        "both_missed": 1.507,
+        "gbt_caught": 1.527,
+        "nn_only": 3.278
+      },
+      "f_near_threshold_share": {
+        "both_missed": 0.136,
+        "gbt_caught": 0.31,
+        "nn_only": 0.235
+      }
+    }
+  }
+}

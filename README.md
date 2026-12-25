@@ -95,6 +95,7 @@ python -m arena.loop --rounds 4 --n-accounts 3000        # Experiment 0 (~1.5 mi
 python -m arena.exp1 --red v1 --blue graph               # one arm of Experiment 1 (~6 min)
 python -m arena.exp1_report                              # cross-evaluation of all 4 arms
 pip install torch && python -m arena.exp2 --seeds 5      # Experiment 2: learned GNN vs boosting (~5 min)
+python -m arena.exp2_ablation --seeds 5                  # Experiment 2b: no-graph / rewired-graph ablation (~5 min)
 ```
 
 ## Project page
@@ -207,17 +208,18 @@ Permutation importance for the final v1/graph defender (`results/exp1/feature_im
 | 1 | **Peer-group baselines for trading companies**: compare each company with similar companies (sector, size, corridor), not with all customers | Every surviving scheme hides behind a trading company | Adaptive-attack recall rises well above 80% at the same 1% alert budget |
 | 2 | **5+ seeds with confidence intervals** for every arm (done for Experiment 2) | One run cannot prove a 3-point difference | Graph-vs-node and v0-vs-v1 gaps reported with 95% CIs |
 | 3 | **Trade signals**: synthetic invoices and shipments, price and quantity consistency, counterparty-country risk | Trade-based laundering is invisible in payments alone | The trading-company blind spot shrinks on the coverage map |
-| 4 | **Learned GNN**: done in Experiment 2 (directed GraphSAGE, +6.5 pp on adaptive attacks). Next: self-play with the GNN as defender, and inductive scoring of new accounts | An attacker must be tested against the GNN itself | Gain holds when the attacker adapts to the GNN |
+| 4 | **Learned GNN**: done (Experiment 2/2b). The gain came from the neural model class, not the graph. Next: augment training across cover personas, ensemble trees + neural, and self-play with the neural model as defender | Close the shortcut the trees learned | Gain holds when the attacker adapts to the neural defender |
 | 5 | **LLM strategist for red**, run head-to-head against the evolutionary search | Test whether language-model planning finds new evasion families | New evasions that evolution did not find, still parameter-only (see `docs/safety.md`) |
 | 6 | **Transaction foundation model**: pre-train on event sequences, feed embeddings to blue and per-event attributions to the investigator | Track 1 of the plan; strongest signal in the literature | Higher AP than hand-crafted features; attributions cited in reports |
 | 7 | **Bank pilot inside the perimeter**: replay historical cases, measure transfer from synthetic to real | The only proof that matters | Arena-hardened model beats the incumbent on historical cases with an analyst-reviewed sample |
 
 ## Latest results
 
-**Experiment 2** (learned graph neural network vs gradient boosting; 5 seeds, 6,000 customers + ~475 schemes, ~1.3M transactions per seed):
-- A learned directed **GraphSAGE** (2 hops) catches **+6.5 pp more adaptive attacks** than gradient boosting (paired 95% CI ±1.7, positive on all 5 seeds). Fixed 1-hop aggregates add **nothing** (+0.0 ± 2.6), so the small gain in Experiment 1 was noise.
-- The gain comes from **structuring** (24% → 44%), not from mule networks, which every model already catches 100% of, even with maximal camouflage. A third hop adds nothing.
-- **The trading-company blind spot survives every model** (~24% caught). Graph structure cannot fix it; peer-group baselines and trade signals are next.
+**Experiment 2 + 2b** (learned graph neural network vs gradient boosting, with ablations; 5 seeds, 6,000 customers + ~475 schemes, ~1.3M transactions per seed):
+- A directed **GraphSAGE** catches **+6.5 pp more adaptive attacks** than gradient boosting (paired 95% CI ±1.7). **But the ablation shows the graph isn't why:** the same network with *no graph* gains +7.1 ± 1.2 pp, and on a *randomly rewired* graph +6.1 ± 0.8 pp.
+- **Mechanism:** every structuring case in training came from an account without payroll, so the trees learned "structuring = no salary". The adaptive attacker hid structuring behind salaried, long-standing high-net-worth customers. The neural net still caught 48 of these; the trees did not. A shortcut, exposed by an adaptive attacker.
+- Fixed neighbour averages add nothing (+0.0 ± 2.6). Mule networks are caught 100% by every model, even with maximal camouflage.
+- **The trading-company blind spot survives everything:** all 127 structuring schemes missed by every model hid behind general trading companies.
 - Replication: models trained on known typologies catch **47.5% ± 0.5%** of adaptive attacks.
 
 Details: [`results/exp2/RESULTS.md`](results/exp2/RESULTS.md).

@@ -174,13 +174,26 @@ section.dark .disp{color:#9fb0c6}
 .ci .v{font:500 13px var(--mono);text-align:right}
 @media (max-width:640px){.ci .row{grid-template-columns:1fr 70px}.ci .row>span:first-child{grid-column:1/-1}}
 .typo td.cell{min-width:70px}
+
+.ev{display:none;margin:-4px 0 12px;padding:10px 12px;background:#fffdf5;border:1px solid #efe1b9;border-radius:0 0 10px 10px;font:12.5px/1.5 var(--mono);color:var(--ink)}
+.ev.open{display:block}
+.ev table{font:12px var(--mono)} .ev td,.ev th{padding:4px 6px}
+.ev .missing{color:var(--red)} .ev .sum{margin-top:6px;color:var(--ink-2)}
+.claim .more{float:right;font:600 12px var(--sans);color:var(--blue)}
+.claim[aria-expanded=true] .more:after{content:" ▴"} .claim[aria-expanded=false] .more:after{content:" ▾"}
+.fgroups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media (max-width:900px){.fgroups{grid-template-columns:1fr 1fr}} @media (max-width:600px){.fgroups{grid-template-columns:1fr}}
+.fg{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper)}
+.fg h4{margin:0 0 4px;font:600 15px var(--sans)} .fg .ty{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sand)}
+.fg p{font-size:13.5px;margin:6px 0 8px;color:var(--ink-2)} .fg code{font:12px var(--mono);background:var(--blue-2);color:#1a4a82;padding:2px 6px;border-radius:5px;display:inline-block;margin:2px 2px 0 0}
+.fg.g code{background:var(--sand-2);color:#7a5a1c}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top">Fraud Arena</a>
   <div class="links">
-    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#gnn">GNN</a><a href="#ml">The ML</a><a href="#investigator">Investigator</a><a href="#limits">Limits</a>
+    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#features">Features</a><a href="#gnn">Neural vs trees</a><a href="#ml">The ML</a><a href="#investigator">Investigator</a><a href="#limits">Limits</a>
     <a class="gh" href="https://github.com/hallaai/fraud-arena">GitHub →</a>
   </div>
 </div></nav>
@@ -259,35 +272,36 @@ section.dark .disp{color:#9fb0c6}
 
 <section id="gnn"><div class="wrap">
   <div class="eyebrow">Experiment 2 · 5 seeds · 95% confidence intervals</div>
-  <h2>A learned graph network catches more of what adapts</h2>
-  <p class="sub">Every scheme lives in one shared bank of 6,000 customers (~1.3M transactions per seed). Models learn only from known, naive typologies, then face the adaptive attacker's schemes. Same 1% alert budget for all.</p>
+  <h2>A neural network catches more of what adapts. The graph isn't why.</h2>
+  <p class="sub">One shared bank of 6,000 customers per seed (~1.3M transactions). Models learn only from known, naive typologies, then face the adaptive attacker's schemes, all at the same 1% alert budget. A graph network (GraphSAGE) looked like the winner, so we ran ablations: the same network <b>without any graph</b>, and on a <b>randomly rewired graph</b>.</p>
   <div class="card">
     <div class="k">Adaptive attacks caught</div>
     <div class="ci" id="cibars"></div>
-    <p class="note" style="margin-top:6px">Bars: mean over 5 seeds. Whiskers: 95% confidence interval. Paired gain of GraphSAGE over boosting: <b>+6.5 pp ± 1.7</b>, positive on every seed.</p>
+    <p class="note" style="margin-top:6px">Bars: mean over 5 seeds. Whiskers: 95% CI. All three neural variants gain +6 to +7 pp over boosting (paired, significant). Real vs no graph: no difference.</p>
   </div>
   <div class="grid2" style="margin-top:16px">
     <div class="card">
       <div class="k">Where the gain comes from</div>
       <div class="tablewrap" style="border:none;padding:0"><table class="typo" id="typo"></table></div>
-      <p class="note">Mule networks are caught by every model, even with maximal camouflage. The GNN's whole gain is on structuring. Rapid pass-through behind trading companies stays a blind spot for all four.</p>
+      <p class="note">The whole gain is on structuring. Mule networks: 100% for every model. Pass-through behind trading companies: about 24% for every model.</p>
     </div>
     <div class="card">
-      <div class="k">What we learned</div>
+      <div class="k">Why: trees learned a shortcut</div>
       <ul class="clean">
-        <li><b>Learned beats hand-made.</b> Fixed neighbour averages add +0.0 pp. A GraphSAGE that learns what to look at adds +6.5 pp.</li>
-        <li><b>Two hops are enough.</b> A third adds nothing.</li>
-        <li><b>The Experiment 1 "graph gain" was noise.</b> Multiple seeds caught it.</li>
-        <li><b>Structure can't fix trade.</b> Single accounts whose counterparties sit outside the bank need peer groups and trade data, not more graph.</li>
+        <li>Every training example of structuring came from an account with <b>no payroll</b>. Boosting learned "structuring = no salary".</li>
+        <li>The adaptive attacker hid structuring behind <b>high-net-worth customers with payroll and old accounts</b>. Trees waved them through.</li>
+        <li>The neural net still reacted to the cash-just-below-threshold pattern: <b>48 of its 55 extra catches</b> were exactly these accounts.</li>
+        <li><b>All 127 schemes</b> that every model missed hid behind general trading companies.</li>
       </ul>
     </div>
   </div>
+  <div class="callout" style="margin-top:16px"><div class="big">!</div><div><h3>We corrected our own headline</h3><p>Without the ablation we would have reported "graph neural networks catch 6.5 pp more". The honest version: a model class that generalises better beyond its training data catches more, and graph structure adds nothing measurable here. Practical takeaway: train on varied cover profiles or ensemble trees with a neural model, and add a graph only where attacks are relational and account features don't already catch them.</p></div></div>
 </div></section>
 
 <section id="ml"><div class="wrap">
   <div class="eyebrow">Under the hood</div>
   <h2>How schemes are caught, and how we score it</h2>
-  <p class="sub">Every account gets a behavioural profile. A gradient-boosting model turns that profile into a risk score, and only the riskiest 1% of customers can be alerted.</p>
+  <p class="sub">Every account gets a transactional and behavioural profile. A model (gradient boosting, or a neural network in Experiment 2) turns that profile into a risk score, and only the riskiest 1% of customers can be alerted.</p>
 
   <div class="grid2">
     <div class="card">
@@ -306,12 +320,19 @@ section.dark .disp{color:#9fb0c6}
     </div>
   </div>
 
-  <div class="card" style="margin-top:16px">
-    <div class="k">Features</div>
-    <h3>15 per-account signals</h3>
-    <div class="feat"><span>debits &amp; credits count</span><span>AED in / out</span><span>out ÷ in</span><span>pass-through within 24 h</span><span>credits just below threshold</span><span>cash deposits</span><span>exits via exchange house / VA / SWIFT</span><span>distinct senders</span><span>distinct receivers</span><span>new-payee credits</span><span>max ÷ median amount</span><span>account age</span><span>WPS salary share</span></div>
-    <h3 style="margin-top:16px">+ 13 graph signals (counterparties, 1 hop)</h3>
-    <div class="feat g"><span>number of counterparties</span><span>share of young counterparties</span><span>their pass-through</span><span>their exits via risky channels</span><span>their age, salary share, out ÷ in</span><span>senders of my senders</span></div>
+  <div class="card" style="margin-top:16px" id="features">
+    <div class="k">Features the models are trained on</div>
+    <h3>28 transactional &amp; behavioural signals per account</h3>
+    <p>Computed from the account's own transactions over 90 days (15 account features), plus what its counterparties look like (13 graph features).</p>
+    <div class="fgroups">
+      <div class="fg"><div class="ty">Transactional</div><h4>Volume</h4><p>How much comes in and goes out. A salary is spent gradually; a mule passes almost everything on.</p><code>n_in</code><code>n_out</code><code>sum_in</code><code>sum_out</code><code>out_in_ratio</code></div>
+      <div class="fg"><div class="ty">Behavioural</div><h4>Speed</h4><p>Share of money that leaves within 24 h of arriving: the classic pass-through signature.</p><code>pass_through_24h</code></div>
+      <div class="fg"><div class="ty">Transactional</div><h4>Splitting (structuring)</h4><p>Cash deposits and the share of credits just below the reporting threshold.</p><code>n_cash_deposits</code><code>near_threshold_share</code></div>
+      <div class="fg"><div class="ty">Transactional</div><h4>Where money goes</h4><p>Share of outflow via exchange houses, virtual-asset ramps or SWIFT abroad.</p><code>risky_exit_share</code></div>
+      <div class="fg"><div class="ty">Behavioural</div><h4>Counterparties</h4><p>How many people pay in and out, and how often the sender has just added this account as a new payee (scam collection).</p><code>distinct_senders</code><code>distinct_receivers</code><code>new_payee_in_share</code></div>
+      <div class="fg"><div class="ty">Profile</div><h4>Account profile</h4><p>Account age, the share of inflow that is WPS payroll, and how far the largest transfer stands out.</p><code>account_age_days</code><code>salary_share_in</code><code>max_over_median</code></div>
+      <div class="fg g" style="grid-column:1/-1"><div class="ty">Graph (1 hop)</div><h4>Neighbours</h4><p>The same questions about the account's counterparties: how many, how young, do they pass money straight through, do they exit via risky channels, and how many senders do my senders have.</p><code>nbr_count</code><code>nbr_young_share</code><code>nbr_mean_pass_through_24h</code><code>nbr_mean_risky_exit_share</code><code>nbr_mean_account_age_days</code><code>nbr_mean_salary_share_in</code><code>nbr_mean_out_in_ratio</code><code>nbr_max_pass_through_24h</code><code>two_hop_senders</code><code>+4 more</code></div>
+    </div>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -324,7 +345,7 @@ section.dark .disp{color:#9fb0c6}
 
 <section id="investigator" class="dark"><div class="wrap">
   <div class="eyebrow">Glass-box investigator</div>
-  <h2>Click a claim to see the evidence behind it</h2>
+  <h2>Tap a claim to see the evidence behind it</h2>
   <p class="sub">A real output on a synthetic case: a trading-company account used for rapid pass-through. Two fluent but false sentences were injected on purpose. The checker rejected both because no ledger record supports them.</p>
   <div class="inv">
     <div id="claims"></div>
@@ -430,12 +451,24 @@ let rt; window.addEventListener("resize",()=>{clearTimeout(rt); rt=setTimeout(()
   c.claims.forEach((cl,i)=>{
     const b = document.createElement("button"); b.className = "claim"+(cl.ok?"":" bad"); b.setAttribute("aria-pressed","false");
     const missing = cl.cites.filter(x=>!recs[x]);
-    b.innerHTML = `<span class="badge ${cl.ok?'ok':'no'}">${cl.ok?'VERIFIED':'REJECTED'}</span><span class="t">${cl.text}</span>
+    b.setAttribute("aria-expanded","false");
+    b.innerHTML = `<span class="more">evidence</span><span class="badge ${cl.ok?'ok':'no'}">${cl.ok?'VERIFIED':'REJECTED'}</span><span class="t">${cl.text}</span>
       <span class="meta">${cl.ok ? `cites ${cl.cites.length} record${cl.cites.length>1?'s':''} · ${cl.why}` : (missing.length? `cites ${missing.join(", ")}: no tool returned this record` : `checker: ${cl.why}`)}</span>`;
-    b.addEventListener("click",()=>{ const on = b.getAttribute("aria-pressed")!=="true";
-      box.querySelectorAll(".claim").forEach(o=>o.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed", on);
+    const ev = document.createElement("div"); ev.className = "ev";
+    const found = cl.cites.filter(x=>recs[x]);
+    let h = "";
+    if(found.length){ h += `<table><tr><th>record</th><th>day</th><th>channel</th><th style="text-align:right">AED</th></tr>` +
+      found.map(id=>{const r=recs[id]; return id.startsWith("kyc:") ? `<tr><td>${id}</td><td colspan="3">KYC · ${r.persona} · open ${r.account_age_days} days</td></tr>` : `<tr><td>${id}</td><td>${(+r.ts).toFixed(1)}</td><td>${r.channel}</td><td style="text-align:right">${fmt(r.amount_aed)}</td></tr>`}).join("") + `</table>`; }
+    if(missing.length) h += `<div class="missing">✗ ${missing.join(", ")}: not in the ledger. No tool ever returned this record, so the sentence is dropped.</div>`;
+    if(found.length && !cl.ok) h += `<div class="missing">✗ ${cl.why.replace("vs claimed","≠ claimed")}: the cited records don't add up to the claim.</div>`;
+    if(cl.ok) h += `<div class="sum">✓ recomputed by code from these records: ${cl.why}</div>`;
+    ev.innerHTML = h;
+    b.addEventListener("click",()=>{ const on = b.getAttribute("aria-expanded")!=="true";
+      box.querySelectorAll(".claim").forEach(o=>{o.setAttribute("aria-expanded","false"); o.setAttribute("aria-pressed","false");});
+      box.querySelectorAll(".ev").forEach(o=>o.classList.remove("open"));
+      b.setAttribute("aria-expanded", on); b.setAttribute("aria-pressed", on); ev.classList.toggle("open", on);
       table(on ? new Set(cl.cites) : null); });
-    box.appendChild(b);
+    box.appendChild(b); box.appendChild(ev);
   });
   const d = document.createElement("p"); d.className="note disp"; d.textContent = "Disposition: draft for analyst review, not a filing decision."; box.appendChild(d);
   table(null);
@@ -451,16 +484,20 @@ let rt; window.addEventListener("resize",()=>{clearTimeout(rt); rt=setTimeout(()
 
 
 (function(){
-  const S = DATA.exp2.summary, names = {gbt_node:"Boosting · account features",gbt_agg1:"Boosting · + fixed neighbour averages",sage2:"GraphSAGE · 2 hops (learned)",sage3:"GraphSAGE · 3 hops (learned)"};
-  const col = {gbt_node:"#9aa7b8",gbt_agg1:"#c8a96a",sage2:"#1f5fa8",sage3:"#6fa3d8"};
+  const S = DATA.exp2.summary, A = DATA.ablation;
+  const rows = [["gbt_node","Boosting (trees), account features",A.gbt_node.adaptive,"#9aa7b8"],
+                ["gbt_agg1","Boosting + fixed neighbour averages",S.gbt_agg1.adaptive.recall,"#c8a96a"],
+                ["mlp","Neural net, NO graph",A.mlp.adaptive,"#2f7d4f"],
+                ["sage_rewired","Graph net on a RANDOM graph",A.sage_rewired.adaptive,"#6fa3d8"],
+                ["sage_real","Graph net on the real graph",A.sage_real.adaptive,"#1f5fa8"]];
   const lo = 0.3, hi = 0.7, pct = v => 100*(v-lo)/(hi-lo);
-  document.getElementById("cibars").innerHTML = Object.keys(names).map(m=>{ const r=S[m].adaptive.recall;
-    return `<div class="row"><span>${names[m]}</span><div class="track"><div class="fill" style="width:${pct(r.mean)}%;background:${col[m]}"></div><div class="whisk" style="left:${pct(r.mean-r.ci95)}%;width:${pct(r.mean+r.ci95)-pct(r.mean-r.ci95)}%"></div></div><span class="v">${(r.mean*100).toFixed(1)}%</span></div>`; }).join("") +
+  document.getElementById("cibars").innerHTML = rows.map(([k,l,r,c])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill" style="width:${pct(r.mean)}%;background:${c}"></div><div class="whisk" style="left:${pct(r.mean-r.ci95)}%;width:${pct(r.mean+r.ci95)-pct(r.mean-r.ci95)}%"></div></div><span class="v">${(r.mean*100).toFixed(1)}%</span></div>`).join("") +
     `<div class="row" style="margin-top:0"><span></span><div style="display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)"><span>30%</span><span>40%</span><span>50%</span><span>60%</span><span>70%</span></div><span></span></div>`;
   const typ = [["mule_fan_in_out","Mule networks"],["structuring","Structuring"],["rapid_pass_through","Pass-through (trading cos)"]];
   const color = v => `hsl(${Math.max(0,(v-0.2)/0.8)*120},60%,86%)`;
-  let t = `<tr><th></th><th style="text-align:center">Boost</th><th style="text-align:center">+avg</th><th style="text-align:center">SAGE-2</th><th style="text-align:center">SAGE-3</th></tr>`;
-  typ.forEach(([k,l])=>{ t += `<tr><td>${l}</td>${["gbt_node","gbt_agg1","sage2","sage3"].map(m=>{const v=S[m].adaptive.per_typology[k];return `<td class="cell" style="background:${color(v)}">${Math.round(v*100)}%</td>`}).join("")}</tr>`; });
+  let t = `<tr><th></th><th style="text-align:center">Trees</th><th style="text-align:center">Graph net</th></tr>`;
+  typ.forEach(([k,l])=>{ t += `<tr><td>${l}</td>${["gbt_node","sage2"].map(m=>{const v=S[m].adaptive.per_typology[k];return `<td class="cell" style="background:${color(v)}">${Math.round(v*100)}%</td>`}).join("")}</tr>`; });
+  t += `<tr><td>Structuring, neural net with no graph</td><td></td><td class="cell" style="background:${color(A.mlp.structuring.mean)}">${Math.round(A.mlp.structuring.mean*100)}%</td></tr>`;
   document.getElementById("typo").innerHTML = t;
 })();
 
