@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud Arena: explainable fraud &amp; AML monitoring for the UAE banking system</title>
+<meta name="description" content="Red-vs-blue agent self-play, an evidence-ledger investigator and graph-aware detectors on a synthetic UAE bank. Research prototype.">
+<meta property="og:title" content="Fraud Arena">
+<meta property="og:description" content="Adaptive attacker agents vs explainable defenders on a synthetic UAE bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1b2d; --ink-2:#3a4a60; --muted:#6b7a8f; --line:#dfe4ea; --paper:#f7f5f0; --card:#ffffff;
+  --sand:#c8a96a; --sand-2:#efe4cc; --red:#c2412d; --red-2:#fbe6e1; --blue:#1f5fa8; --blue-2:#e2edf8; --green:#2f7d4f; --green-2:#e3f2e8;
+  --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif; --serif:"Fraunces",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(247,245,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:56px}
+nav .brand{font:700 18px var(--serif);letter-spacing:.2px;color:var(--ink);text-decoration:none}
+nav .links{display:flex;gap:18px;margin-left:auto;font-size:14px}
+nav .links a{color:var(--ink-2);text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+@media (max-width:720px){nav .links a:not(.gh){display:none}}
+header.hero{padding:72px 0 40px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sand)}
+h1{font:700 clamp(38px,6vw,64px)/1.04 var(--serif);margin:14px 0 18px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.chip{font:500 12px var(--mono);padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:40px 0 0}
+@media (max-width:820px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.stat .num{font:700 34px/1.1 var(--serif)}
+.stat .num small{font-size:20px;color:var(--muted)}
+.stat p{margin:8px 0 0;color:var(--ink-2);font-size:14.5px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(26px,3.4vw,36px)/1.15 var(--serif);margin:8px 0 14px}
+h3{font:600 17px var(--sans);margin:0 0 6px}
+.sub{color:var(--ink-2);max-width:760px;margin:0 0 28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.grid2,.grid4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+.k{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+/* flow */
+.flow{display:grid;grid-template-columns:1.1fr auto 1fr auto 1fr auto 1.1fr;align-items:stretch;gap:10px}
+.flow .node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.flow .node.red{border-color:#ecc3b9;background:linear-gradient(180deg,var(--red-2),#fff 70%)}
+.flow .node.blue{border-color:#bcd3ec;background:linear-gradient(180deg,var(--blue-2),#fff 70%)}
+.flow .node.invn{border-color:#bfe0cb;background:linear-gradient(180deg,var(--green-2),#fff 70%)}
+.flow .node ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+.flow .arrow{align-self:center;color:var(--muted);font:500 20px var(--mono)}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+/* chart */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.seg{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font:500 13px var(--sans);color:var(--ink-2);cursor:pointer}
+.seg[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px)!important}
+svg text{font-family:var(--sans)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font:12px/1.4 var(--mono);padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .1s;white-space:nowrap}
+/* heat table */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.cell{font:500 14px var(--mono);text-align:center;border-radius:6px}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+/* callout */
+.callout{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:var(--ink);color:#e9edf3;border-radius:16px;padding:26px}
+.callout .big{font:700 48px/1 var(--serif);color:var(--sand)}
+.callout h3{color:#fff;font:600 19px var(--sans)}
+.callout p{color:#c4cdd9;margin:6px 0 0}
+@media (max-width:720px){.callout{grid-template-columns:1fr}}
+/* investigator */
+.inv{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+.inv>*{min-width:0}
+@media (max-width:900px){.inv{grid-template-columns:1fr}}
+.claim{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:12px 14px;margin:0 0 10px;font:15px/1.45 var(--sans);color:var(--ink);cursor:pointer}
+.claim.bad{border-left-color:var(--red);background:#fff8f6}
+.claim.bad .t{text-decoration:line-through;text-decoration-color:rgba(194,65,45,.6);color:var(--ink-2)}
+.claim[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink) inset}
+.claim .meta{display:block;overflow-wrap:anywhere;margin-top:6px;font:500 12px var(--mono);color:var(--muted)}
+.claim.bad .meta{color:var(--red)}
+.badge{display:inline-block;font:600 11px var(--mono);padding:2px 7px;border-radius:5px;margin-right:6px}
+.badge.ok{background:var(--green-2);color:var(--green)}.badge.no{background:var(--red-2);color:var(--red)}
+.ledger{font:12.5px/1.5 var(--mono)}
+.ledger table{font:12.5px var(--mono)}
+.ledger td,.ledger th{padding:6px 8px}
+.ledger tr.hit td{background:#fff4d6}
+.ledger tr.dim td{opacity:.45}
+.chain{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chain div{font:11.5px var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:var(--ink-2)}
+.note{font:13px/1.5 var(--sans);color:var(--muted);margin-top:10px}
+ul.clean{margin:0;padding-left:18px;color:var(--ink-2)}
+ul.clean li{margin:6px 0}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:500;margin-right:10px;margin-top:10px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Fraud Arena</a>
+  <div class="links">
+    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#investigator">Glass-box investigator</a><a href="#limits">Limits</a>
+    <a class="gh" href="https://github.com/hallaai/fraud-arena">GitHub →</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">Research prototype · UAE banking system · synthetic data</div>
+  <h1>Agents that attack.<br>Agents that investigate.<br><em>Proof</em> for every flag.</h1>
+  <p class="lede">Fraud Arena stress-tests fraud and AML detectors by letting adaptive attacker agents probe a simulated UAE bank, then hardens the defence round by round. Every alert is explained by an investigator whose claims are checked against the evidence by plain code, not by another model.</p>
+  <div class="chips"><span class="chip">red-vs-blue self-play</span><span class="chip">evidence ledger</span><span class="chip">graph features</span><span class="chip">CBUAE responsible-AI aligned</span><span class="chip">100% synthetic</span></div>
+  <div class="stats">
+    <div class="stat"><div class="num">47–60% <small>→</small> 78–89%</div><p>Adaptive attacks caught by a defender hardened only on known typologies, vs one hardened in the arena.</p></div>
+    <div class="stat"><div class="num">20–30%</div><p>Adaptive schemes still evading after 5 retraining rounds. A naive attacker is caught ~100% of the time.</p></div>
+    <div class="stat"><div class="num">2 / 2</div><p>Injected hallucinations rejected by the deterministic checker. Every surviving claim cites a ledger record.</p></div>
+  </div>
+</div></header>
+
+<section id="problem"><div class="wrap">
+  <div class="eyebrow">The problem</div>
+  <h2>Detection that only learns from yesterday's fraud</h2>
+  <p class="sub">Most monitoring stacks are trained on cases that were already caught. In the UAE, where instant payments, a large re-export economy and heavy remittance flows meet, that lag is expensive. And from 2026 the regulator also asks <em>why</em> a model decided.</p>
+  <div class="grid4">
+    <div class="card"><div class="k">01 · Lag</div><h3>Defence trails by a cycle</h3><p>New schemes succeed until complaints pile up and an analyst writes a rule.</p></div>
+    <div class="card"><div class="k">02 · Labels</div><h3>Ground truth is missing</h3><p>Most laundering is never detected, so real labels are incomplete and late.</p></div>
+    <div class="card"><div class="k">03 · Workload</div><h3>Investigation is the bottleneck</h3><p>Each alert needs context and, if warranted, an STR to the UAE FIU via goAML. LLMs draft fast but can invent facts.</p></div>
+    <div class="card"><div class="k">04 · Regulation</div><h3>Explainability is now required</h3><p>The CBUAE's 2026 guidance on AI/ML asks for transparency and meaningful human oversight.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>A closed arena with a glass-box referee</h2>
+  <p class="sub">Attackers only set numeric parameters inside a simulator. They never write scripts or messages, and evolved attack pools are kept out of the public repository.</p>
+  <div class="flow">
+    <div class="node"><div class="k">Simulator</div><h3>Synthetic UAE bank</h3><ul><li>3,000 customers, 511k tx / 90 days</li><li>expats with WPS payroll &amp; remittances, Emirati retail, SMEs, students, HNW, general trading companies</li><li>cards, Aani, UAEFTS, SWIFT, exchange houses, cash, VA ramps</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="node red"><div class="k">Red agents</div><h3>Adaptive attackers</h3><ul><li>see the risk score and climb down it</li><li>pick the account type to hide behind</li><li>recruited mules, hubs, layering, links to real customers</li></ul></div>
+    <div class="arrow">⇄</div>
+    <div class="node blue"><div class="k">Blue stack</div><h3>Detectors</h3><ul><li>gradient boosting on behavioural features</li><li>+ 1-hop graph aggregation of counterparties</li><li>retrained on every round's evasions</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="node invn"><div class="k">Investigator</div><h3>Evidence ledger</h3><ul><li>tools log every record they return (hash-chained)</li><li>each claim must cite records</li><li>code re-derives every number; unsupported claims are dropped</li><li>analyst decides</li></ul></div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="eyebrow">Results · Experiment 1</div>
+  <h2>A stronger attacker breaks the "100% detection" illusion</h2>
+  <p class="sub">2×2 design: naive (v0) vs adaptive (v1) attackers, against detectors with per-account features (node) or added counterparty features (graph). 5 self-play rounds, 1% alert budget, single seed.</p>
+  <div class="toolbar" role="group" aria-label="metric">
+    <button class="seg" data-m="red_evolved" aria-pressed="true">Attacker schemes caught</button>
+    <button class="seg" data-m="value" aria-pressed="false">Laundered value caught</button>
+    <button class="seg" data-m="heldout_app_scam" aria-pressed="false">Never-seen APP scams caught</button>
+  </div>
+  <div class="chartbox" style="position:relative">
+    <svg id="chart" viewBox="0 0 900 340" width="100%" role="img" aria-label="Detection by round"></svg>
+    <div class="tip" id="tip"></div>
+    <div class="legend" id="legend"></div>
+    <p class="note" style="margin-bottom:0">* Round 0: defender trained on textbook typologies only. After each round it retrains on the attacker's evasions; the attacker then searches again.</p>
+  </div>
+
+  <h3 style="margin:32px 0 10px">Cross-evaluation: final defenders vs every final attack pool</h3>
+  <div class="tablewrap"><table id="cross"></table></div>
+  <p class="note">Read across a row: a defender hardened only against naive attacks (top rows) catches every naive attack but only about half of the adaptive ones.</p>
+
+  <div style="margin-top:32px" class="callout">
+    <div class="big">100%</div>
+    <div><h3>of the schemes that still evade hide behind general trading companies</h3>
+    <p>Mule networks are caught every time. What survives is single-account pass-through and structuring behind high-turnover trading firms: the profile of trade-based money laundering, the UAE's known exposure. Next step: peer-group baselines for trading companies and trade-document consistency checks.</p></div>
+  </div>
+</div></section>
+
+<section id="investigator"><div class="wrap">
+  <div class="eyebrow">Glass-box investigator</div>
+  <h2>Click a claim to see the evidence behind it</h2>
+  <p class="sub">A real output on a synthetic case: a trading-company account used for rapid pass-through. Two fluent but false sentences were injected on purpose. The checker rejected both because no ledger record supports them.</p>
+  <div class="inv">
+    <div id="claims"></div>
+    <div class="card ledger">
+      <div class="k">Evidence ledger · account <span id="acc"></span></div>
+      <div style="overflow-x:auto"><table id="records"></table></div>
+      <div class="chain" id="chain"></div>
+      <p class="note">Each tool call is appended with a SHA-256 hash linked to the previous one. Editing any record breaks the chain.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="limits"><div class="wrap">
+  <div class="eyebrow">Honest limits</div>
+  <h2>What has to be true before anyone relies on this</h2>
+  <div class="grid2">
+    <div class="card"><ul class="clean">
+      <li><b>Synthetic only.</b> Persona mix and behaviour are plausible, not calibrated to any bank. Transfer must be measured on historical cases inside a bank's perimeter.</li>
+      <li><b>Single seed.</b> The graph-vs-node gap (~3 pp) is not yet significant.</li>
+      <li><b>Pessimistic adversary.</b> Red sees risk scores; real criminals only see frozen accounts. Results are a lower bound for the defender.</li>
+    </ul></div>
+    <div class="card"><ul class="clean">
+      <li><b>Graph model is a baseline:</b> fixed aggregation plus boosting, not yet a learned GNN.</li>
+      <li><b>LLM strategist</b> is implemented but not yet run.</li>
+      <li><b>Bugs we found and fixed</b> (threshold ties, two feature leaks) are documented in the results, because each one had inflated recall to 100%.</li>
+    </ul></div>
+  </div>
+  <div style="margin-top:26px">
+    <a class="btn" href="https://github.com/hallaai/fraud-arena">View the code</a>
+    <a class="btn alt" href="https://github.com/hallaai/fraud-arena/blob/main/results/exp1/RESULTS.md">Full results &amp; method</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  Fraud Arena is an independent research prototype. Not affiliated with any bank, regulator or payment scheme; banks in the simulator are fictional and thresholds are illustrative. Not legal or compliance advice. · <a href="https://github.com/hallaai/fraud-arena/blob/main/docs/safety.md">Safety &amp; responsible use</a>
+</div></footer>
+
+<script>
+const DATA = {"case": {"account_id": 50, "claims": [{"text": "Account is held by a 'general_trading_co' customer at Bank F, Sharjah, open for 40 days.", "cites": ["kyc:50"], "ok": true, "why": "account_age_days=40"}, {"text": "Received AED 342,628.86 across 6 credits.", "cites": ["tx:0", "tx:2", "tx:4", "tx:6", "tx:8", "tx:10"], "ok": true, "why": "sum=342628.86 vs claimed 342628.86"}, {"text": "Sent AED 332,350.00 out via exchange houses, virtual-asset ramps or SWIFT (6 debits).", "cites": ["tx:1", "tx:3", "tx:5", "tx:7", "tx:9", "tx:11"], "ok": true, "why": "sum=332350.00 vs claimed 332350.00"}, {"text": "6 debits left within 24 hours of a matching credit (AED 332,350.00 passed through).", "cites": ["tx:1", "tx:3", "tx:5", "tx:7", "tx:9", "tx:11", "tx:0", "tx:2", "tx:4", "tx:6", "tx:8", "tx:10"], "ok": true, "why": "sum=332350.00 vs claimed 332350.00"}, {"text": "The customer also wired AED 2,000,000 to a sanctioned entity.", "cites": ["tx:999999999"], "ok": false, "why": "cites a record that no tool returned"}, {"text": "Total inbound was AED 1.00.", "cites": ["tx:0", "tx:2", "tx:4", "tx:6", "tx:8", "tx:10"], "ok": false, "why": "sum=342628.86 vs claimed 1.00"}], "records": {"tx:0": {"record_id": "tx:0", "tx_id": 0, "ts": 38.65229013482451, "src": -1, "dst": 50, "amount_aed": 57447.96, "channel": "UAEFTS", "new_device": false, "new_payee": false}, "tx:1": {"record_id": "tx:1", "tx_id": 1, "ts": 38.77729013482451, "src": 50, "dst": -1, "amount_aed": 55724.52, "channel": "SWIFT", "new_device": false, "new_payee": false}, "tx:2": {"record_id": "tx:2", "tx_id": 2, "ts": 41.15229013482451, "src": -1, "dst": 50, "amount_aed": 48470.41, "channel": "UAEFTS", "new_device": false, "new_payee": false}, "tx:3": {"record_id": "tx:3", "tx_id": 3, "ts": 41.27729013482451, "src": 50, "dst": -1, "amount_aed": 47016.3, "channel": "SWIFT", "new_device": false, "new_payee": false}, "tx:4": {"record_id": "tx:4", "tx_id": 4, "ts": 43.65229013482451, "src": -1, "dst": 50, "amount_aed": 60666.0, "channel": "UAEFTS", "new_device": false, "new_payee": false}, "tx:5": {"record_id": "tx:5", "tx_id": 5, "ts": 43.77729013482451, "src": 50, "dst": -1, "amount_aed": 58846.02, "channel": "SWIFT", "new_device": false, "new_payee": false}, "tx:6": {"record_id": "tx:6", "tx_id": 6, "ts": 46.15229013482451, "src": -1, "dst": 50, "amount_aed": 52925.58, "channel": "UAEFTS", "new_device": false, "new_payee": false}, "tx:7": {"record_id": "tx:7", "tx_id": 7, "ts": 46.27729013482451, "src": 50, "dst": -1, "amount_aed": 51337.81, "channel": "SWIFT", "new_device": false, "new_payee": false}, "tx:8": {"record_id": "tx:8", "tx_id": 8, "ts": 48.65229013482451, "src": -1, "dst": 50, "amount_aed": 65790.18, "channel": "UAEFTS", "new_device": false, "new_payee": false}, "tx:9": {"record_id": "tx:9", "tx_id": 9, "ts": 48.77729013482451, "src": 50, "dst": -1, "amount_aed": 63816.48, "channel": "SWIFT", "new_device": false, "new_payee": false}, "tx:10": {"record_id": "tx:10", "tx_id": 10, "ts": 51.15229013482451, "src": -1, "dst": 50, "amount_aed": 57328.73, "channel": "UAEFTS", "new_device": false, "new_payee": false}, "tx:11": {"record_id": "tx:11", "tx_id": 11, "ts": 51.27729013482451, "src": 50, "dst": -1, "amount_aed": 55608.87, "channel": "SWIFT", "new_device": false, "new_payee": false}, "kyc:50": {"record_id": "kyc:50", "account_id": 50, "persona": "general_trading_co", "bank": "Bank F", "emirate": "Sharjah", "account_age_days": 40}}, "chain": [{"seq": 0, "tool": "account_history", "hash": "dddce8687eac915e", "prev": "genesis"}, {"seq": 1, "tool": "kyc_profile", "hash": "6f33ec6607b69d22", "prev": "dddce8687eac915e"}], "chain_ok": true}, "logs": {"v0_node": [{"round": 0, "red_evolved": {"recall": 0.05555555555555555, "value_recall": 0.03276633123691982}, "random_full_space": {"recall": 0.3888888888888889, "value_recall": 0.34708220864047956}, "heldout_app_scam": {"recall": 0.5, "value_recall": 0.4397622270335579}, "per_typology": {"structuring": 0.08333333333333333, "mule_fan_in_out": 0.041666666666666664, "rapid_pass_through": 0.08333333333333333}}, {"round": 1, "red_evolved": {"recall": 1.0, "value_recall": 1.0}, "random_full_space": {"recall": 0.9666666666666667, "value_recall": 0.9576018531967182}, "heldout_app_scam": {"recall": 0.8833333333333333, "value_recall": 0.9379818734937763}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 1.0}}, {"round": 2, "red_evolved": {"recall": 1.0, "value_recall": 1.0}, "random_full_space": {"recall": 0.9666666666666667, "value_recall": 0.9861919460318412}, "heldout_app_scam": {"recall": 0.9, "value_recall": 0.9406939191686071}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 1.0}}, {"round": 3, "red_evolved": {"recall": 1.0, "value_recall": 1.0}, "random_full_space": {"recall": 0.9666666666666667, "value_recall": 0.9879304112459647}, "heldout_app_scam": {"recall": 0.85, "value_recall": 0.9058389292452126}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 1.0}}, {"round": 4, "red_evolved": {"recall": 1.0, "value_recall": 1.0}, "random_full_space": {"recall": 0.9777777777777777, "value_recall": 0.9933597025765538}, "heldout_app_scam": {"recall": 0.8666666666666667, "value_recall": 0.9071968823650142}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 1.0}}, {"round": 5, "red_evolved": {"recall": 1.0, "value_recall": 1.0}, "random_full_space": {"recall": 0.9444444444444444, "value_recall": 0.9410171509490916}, "heldout_app_scam": {"recall": 0.8333333333333334, "value_recall": 0.8942161816966921}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 1.0}}], "v0_graph": [{"round": 0, "red_evolved": {"recall": 0.05555555555555555, "value_recall": 0.03276633123691982}, "random_full_space": {"recall": 0.3888888888888889, "value_recall": 0.34708220864047956}, "heldout_app_scam": {"recall": 0.5, "value_recall": 0.4397622270335579}, "per_typology": {"structuring": 0.08333333333333333, "mule_fan_in_out": 0.041666666666666664, "rapid_pass_through": 0.08333333333333333}}, {"round": 1, "red_evolved": {"recall": 1.0, "value_recall": 1.0}, "random_full_space": {"recall": 0.9777777777777777, "value_recall": 0.9933597025765538}, "heldout_app_scam": {"recall": 0.9, "value_recall": 0.9402377303777624}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 1.0}}, {"round": 2, "red_evolved": {"recall": 0.9117647058823529, "value_recall": 0.983442417468104}, "random_full_space": {"recall": 0.9888888888888889, "value_recall": 0.9928322434552873}, "heldout_app_scam": {"recall": 1.0, "value_recall": 1.0}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.7142857142857143}}, {"round": 3, "red_evolved": {"recall": 1.0, "value_recall": 1.0}, "random_full_space": {"recall": 0.9555555555555556, "value_recall": 0.9767750003289272}, "heldout_app_scam": {"recall": 0.85, "value_recall": 0.9101179148924409}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 1.0}}, {"round": 4, "red_evolved": {"recall": 1.0, "value_recall": 1.0}, "random_full_space": {"recall": 0.9888888888888889, "value_recall": 0.996760173202641}, "heldout_app_scam": {"recall": 0.9333333333333333, "value_recall": 0.9780045088178365}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 1.0}}, {"round": 5, "red_evolved": {"recall": 1.0, "value_recall": 1.0}, "random_full_space": {"recall": 1.0, "value_recall": 1.0}, "heldout_app_scam": {"recall": 0.9666666666666667, "value_recall": 0.9967784760775986}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 1.0}}], "v1_node": [{"round": 0, "red_evolved": {"recall": 0.06944444444444445, "value_recall": 0.03048841717028261}, "random_full_space": {"recall": 0.35555555555555557, "value_recall": 0.31733447359767253}, "heldout_app_scam": {"recall": 0.48333333333333334, "value_recall": 0.43612629449135454}, "per_typology": {"structuring": 0.08333333333333333, "mule_fan_in_out": 0.08333333333333333, "rapid_pass_through": 0.041666666666666664}}, {"round": 1, "red_evolved": {"recall": 0.8840579710144928, "value_recall": 0.8189066636832294}, "random_full_space": {"recall": 0.9777777777777777, "value_recall": 0.9933597025765538}, "heldout_app_scam": {"recall": 0.9333333333333333, "value_recall": 0.9594535081562345}, "per_typology": {"structuring": 0.9166666666666666, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.875}}, {"round": 2, "red_evolved": {"recall": 0.7205882352941176, "value_recall": 0.5616053135740965}, "random_full_space": {"recall": 0.9888888888888889, "value_recall": 0.9988921714598847}, "heldout_app_scam": {"recall": 1.0, "value_recall": 1.0}, "per_typology": {"structuring": 0.5833333333333334, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.5217391304347826}}, {"round": 3, "red_evolved": {"recall": 0.7352941176470589, "value_recall": 0.7932535501498845}, "random_full_space": {"recall": 1.0, "value_recall": 1.0}, "heldout_app_scam": {"recall": 1.0, "value_recall": 1.0}, "per_typology": {"structuring": 0.5416666666666666, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.7916666666666666}}, {"round": 4, "red_evolved": {"recall": 0.7076923076923077, "value_recall": 0.6694457043730847}, "random_full_space": {"recall": 1.0, "value_recall": 1.0}, "heldout_app_scam": {"recall": 1.0, "value_recall": 1.0}, "per_typology": {"structuring": 0.7083333333333334, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.4782608695652174}}, {"round": 5, "red_evolved": {"recall": 0.8059701492537313, "value_recall": 0.8913869844030909}, "random_full_space": {"recall": 0.9888888888888889, "value_recall": 0.996760173202641}, "heldout_app_scam": {"recall": 0.9833333333333333, "value_recall": 0.9989814154950385}, "per_typology": {"structuring": 0.7916666666666666, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.875}}], "v1_graph": [{"round": 0, "red_evolved": {"recall": 0.06944444444444445, "value_recall": 0.03048841717028261}, "random_full_space": {"recall": 0.35555555555555557, "value_recall": 0.31733447359767253}, "heldout_app_scam": {"recall": 0.48333333333333334, "value_recall": 0.43612629449135454}, "per_typology": {"structuring": 0.08333333333333333, "mule_fan_in_out": 0.08333333333333333, "rapid_pass_through": 0.041666666666666664}}, {"round": 1, "red_evolved": {"recall": 0.927536231884058, "value_recall": 0.9446981108948345}, "random_full_space": {"recall": 1.0, "value_recall": 1.0}, "heldout_app_scam": {"recall": 1.0, "value_recall": 1.0}, "per_typology": {"structuring": 1.0, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.7916666666666666}}, {"round": 2, "red_evolved": {"recall": 0.7222222222222222, "value_recall": 0.7055949080932015}, "random_full_space": {"recall": 1.0, "value_recall": 1.0}, "heldout_app_scam": {"recall": 1.0, "value_recall": 1.0}, "per_typology": {"structuring": 0.875, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.5}}, {"round": 3, "red_evolved": {"recall": 0.8181818181818182, "value_recall": 0.7898825369002}, "random_full_space": {"recall": 1.0, "value_recall": 1.0}, "heldout_app_scam": {"recall": 1.0, "value_recall": 1.0}, "per_typology": {"structuring": 0.9166666666666666, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.6086956521739131}}, {"round": 4, "red_evolved": {"recall": 0.8260869565217391, "value_recall": 0.793049283620968}, "random_full_space": {"recall": 1.0, "value_recall": 1.0}, "heldout_app_scam": {"recall": 1.0, "value_recall": 1.0}, "per_typology": {"structuring": 0.8333333333333334, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.7916666666666666}}, {"round": 5, "red_evolved": {"recall": 0.7183098591549296, "value_recall": 0.6632618890632136}, "random_full_space": {"recall": 1.0, "value_recall": 1.0}, "heldout_app_scam": {"recall": 1.0, "value_recall": 1.0}, "per_typology": {"structuring": 0.6666666666666666, "mule_fan_in_out": 1.0, "rapid_pass_through": 0.625}}]}, "cross": {"blue from v0/node": {"red pool from v0/node": 1.0, "red pool from v0/graph": 1.0, "red pool from v1/node": 0.4722222222222222, "red pool from v1/graph": 0.5277777777777778, "held-out APP scam": 0.8}, "blue from v0/graph": {"red pool from v0/node": 1.0, "red pool from v0/graph": 1.0, "red pool from v1/node": 0.5972222222222222, "red pool from v1/graph": 0.5833333333333334, "held-out APP scam": 1.0}, "blue from v1/node": {"red pool from v0/node": 1.0, "red pool from v0/graph": 1.0, "red pool from v1/node": 0.8611111111111112, "red pool from v1/graph": 0.8888888888888888, "held-out APP scam": 0.9875}, "blue from v1/graph": {"red pool from v0/node": 1.0, "red pool from v0/graph": 0.9305555555555556, "red pool from v1/node": 0.7777777777777778, "red pool from v1/graph": 0.9027777777777778, "held-out APP scam": 1.0}}};
+const ARMS = [
+  {k:"v0_node", label:"naive attacker · node features", color:"#9aa7b8", dash:true},
+  {k:"v0_graph",label:"naive attacker · graph features",color:"#1f5fa8", dash:true},
+  {k:"v1_node", label:"adaptive attacker · node features",color:"#c8a96a", dash:false},
+  {k:"v1_graph",label:"adaptive attacker · graph features",color:"#c2412d", dash:false},
+];
+const svg = document.getElementById("chart"), tip = document.getElementById("tip");
+let W=900,H=340,L=52,R=20,T=18,B=40, CUR="red_evolved";
+function val(row,m){ if(m==="value") return row.red_evolved.value_recall; return row[m].recall; }
+function draw(m){
+  CUR = m;
+  W = Math.max(320, Math.min(900, svg.parentElement.clientWidth - 36)); H = W < 600 ? 260 : 340; L = W < 600 ? 40 : 52;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const narrow = W < 600;
+  const rounds = DATA.logs.v0_node.length;
+  const x = i => L + i*(W-L-R)/(rounds-1), y = v => T + (1-v)*(H-T-B);
+  let s = "";
+  for(let g=0; g<=1.0001; g+=0.25){ s += `<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="#e7eaee"/>`+
+     `<text x="${L-10}" y="${y(g)+4}" font-size="12" fill="#6b7a8f" text-anchor="end">${Math.round(g*100)}%</text>`; }
+  for(let i=0;i<rounds;i++) s += `<text x="${x(i)}" y="${H-14}" font-size="12" fill="#6b7a8f" text-anchor="${i===0?'start':i===rounds-1?'end':'middle'}">${narrow ? (i===0?"R0*":"R"+i) : (i===0?"round 0*":"round "+i)}</text>`;
+  ARMS.forEach(a=>{
+    const pts = DATA.logs[a.k].map((r,i)=>[x(i),y(val(r,m)),val(r,m),i]);
+    s += `<polyline fill="none" stroke="${a.color}" stroke-width="${a.dash?2:3}" ${a.dash?'stroke-dasharray="6 4"':''} points="${pts.map(p=>p[0]+","+p[1]).join(" ")}"/>`;
+    pts.forEach(p=> s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff" stroke="${a.color}" stroke-width="2" data-l="${a.label}" data-v="${(p[2]*100).toFixed(1)}%" data-r="${p[3]}"/>`);
+  });
+  svg.innerHTML = s;
+  svg.querySelectorAll("circle").forEach(c=>{
+    c.addEventListener("mouseenter",e=>{ tip.textContent=`${c.dataset.l} · round ${c.dataset.r}: ${c.dataset.v}`; tip.style.opacity=1;
+      const b=svg.getBoundingClientRect(), sc=b.width/W; tip.style.left=(c.cx.baseVal.value*sc+10)+"px"; tip.style.top=(c.cy.baseVal.value*sc-30)+"px"; });
+    c.addEventListener("mouseleave",()=>tip.style.opacity=0);
+  });
+}
+document.getElementById("legend").innerHTML = ARMS.map(a=>`<span style="color:${a.color}"><i class="${a.dash?'dash':''}" style="background:${a.color}"></i><span style="color:#3a4a60">${a.label}</span></span>`).join("");
+document.querySelectorAll(".seg").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".seg").forEach(o=>o.setAttribute("aria-pressed", o===b)); draw(b.dataset.m); }));
+draw("red_evolved");
+let rt; window.addEventListener("resize",()=>{clearTimeout(rt); rt=setTimeout(()=>draw(CUR),120);});
+
+// cross table
+(function(){
+  const names = {"v0/node":"naive · node","v0/graph":"naive · graph","v1/node":"adaptive · node","v1/graph":"adaptive · graph"};
+  const rows = Object.entries(DATA.cross); const cols = Object.keys(rows[0][1]);
+  const head = cols.map(c=>c.startsWith("red pool from ")?"attacks from "+names[c.slice(14)]:c);
+  const color = v => { const h = Math.max(0,(v-0.4)/0.6)*120; return `hsl(${h},60%,86%)`; };
+  let s = `<tr><th>Defender trained against</th>${head.map(h=>`<th style="text-align:center">${h}</th>`).join("")}</tr>`;
+  rows.forEach(([r,vals])=>{ s += `<tr><td>${names[r.slice(10)]}</td>${cols.map(c=>`<td class="cell" style="background:${color(vals[c])}">${Math.round(vals[c]*100)}%</td>`).join("")}</tr>`; });
+  document.getElementById("cross").innerHTML = s;
+})();
+
+// investigator
+(function(){
+  const c = DATA.case, recs = c.records;
+  document.getElementById("acc").textContent = c.account_id;
+  const ids = Object.keys(recs);
+  const fmt = n => typeof n==="number" ? n.toLocaleString("en-US",{maximumFractionDigits:2}) : n;
+  function table(hit){
+    let s = `<tr><th>record</th><th>day</th><th>from → to</th><th>channel</th><th style="text-align:right">AED</th></tr>`;
+    ids.forEach(id=>{ const r=recs[id]; const cls = hit ? (hit.has(id)?"hit":"dim") : "";
+      if(id.startsWith("kyc:")) s += `<tr class="${cls}"><td>${id}</td><td colspan="4">KYC · ${r.persona} · ${r.bank} · ${r.emirate} · open ${r.account_age_days} days</td></tr>`;
+      else s += `<tr class="${cls}"><td>${id}</td><td>${(+r.ts).toFixed(2)}</td><td>${r.src<0?"external":r.src} → ${r.dst<0?"external":r.dst}</td><td>${r.channel}</td><td style="text-align:right">${fmt(r.amount_aed)}</td></tr>`; });
+    document.getElementById("records").innerHTML = s;
+  }
+  const box = document.getElementById("claims");
+  c.claims.forEach((cl,i)=>{
+    const b = document.createElement("button"); b.className = "claim"+(cl.ok?"":" bad"); b.setAttribute("aria-pressed","false");
+    const missing = cl.cites.filter(x=>!recs[x]);
+    b.innerHTML = `<span class="badge ${cl.ok?'ok':'no'}">${cl.ok?'VERIFIED':'REJECTED'}</span><span class="t">${cl.text}</span>
+      <span class="meta">${cl.ok ? `cites ${cl.cites.length} record${cl.cites.length>1?'s':''} · ${cl.why}` : (missing.length? `cites ${missing.join(", ")}: no tool returned this record` : `checker: ${cl.why}`)}</span>`;
+    b.addEventListener("click",()=>{ const on = b.getAttribute("aria-pressed")!=="true";
+      box.querySelectorAll(".claim").forEach(o=>o.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed", on);
+      table(on ? new Set(cl.cites) : null); });
+    box.appendChild(b);
+  });
+  const d = document.createElement("p"); d.className="note"; d.textContent = "Disposition: draft for analyst review, not a filing decision."; box.appendChild(d);
+  table(null);
+  document.getElementById("chain").innerHTML = c.chain.map(e=>`<div>#${e.seq} ${e.tool} · ${e.hash}… ← ${e.prev==="genesis"?"genesis":e.prev+"…"}</div>`).join("") + `<div style="color:${c.chain_ok?'#2f7d4f':'#c2412d'}">chain ${c.chain_ok?'verified ✓':'BROKEN'}</div>`;
+})();
+</script>
+</body>
+</html>
