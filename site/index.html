@@ -108,6 +108,45 @@ ul.clean li{margin:6px 0}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:500;margin-right:10px;margin-top:10px}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+
+/* ===== night hero with original Gulf-style skyline ===== */
+header.hero{position:relative;overflow:hidden;padding:84px 0 0;color:#eef2f7;
+  background:radial-gradient(1200px 420px at 72% 100%,rgba(200,169,106,.35),transparent 60%),
+             linear-gradient(180deg,#070d18 0%,#0c1830 45%,#16284a 78%,#2b3552 100%)}
+header.hero .wrap{position:relative;z-index:2}
+header.hero h1{color:#fff}
+header.hero h1 em{color:#f0c06b}
+header.hero .lede{color:#c9d3e1}
+header.hero .chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#d8e0eb}
+header.hero .stat{background:rgba(10,20,38,.55);border-color:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+header.hero .stat .num{color:#fff}
+header.hero .stat .num small{color:#9fb0c6}
+header.hero .stat p{color:#c3cddb}
+.sky{position:relative;z-index:1;height:clamp(220px,30vw,400px);margin-top:-10px;pointer-events:none}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+nav{background:rgba(7,13,24,.86)!important;border-bottom-color:rgba(255,255,255,.08)!important}
+nav .brand{color:#fff!important}
+nav .links a{color:#c3cddb!important}
+nav .links a:hover{color:#fff!important}
+/* ticker */
+.ticker{background:#070d18;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;white-space:nowrap;font:500 12.5px var(--mono);color:#9fb0c6}
+.ticker .track{display:inline-block;padding:11px 0;animation:tick 70s linear infinite}
+.ticker span{margin:0 22px}
+.ticker .ok{color:#7fc79a}.ticker .fl{color:#ff8a73}.ticker .ch{color:#f0c06b}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* geometric 8-point-star lattice (classic public-domain motif, drawn here) */
+.pattern{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c8a96a' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M32 8l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 0l8 8M64 0l-8 8M0 64l8-8M64 64l-8-8'/%3E%3C/g%3E%3C/svg%3E")}
+section.dark{background:linear-gradient(180deg,#0c1830,#0a1426);color:#e9edf3;border-top:none}
+section.dark h2{color:#fff}
+section.dark .sub{color:#c3cddb}
+section.dark .eyebrow{color:#f0c06b}
+section.dark .note{color:#9fb0c6}
+section.dark .card .note{color:var(--muted)}
+section.dark .claim{box-shadow:0 1px 0 rgba(0,0,0,.2)}
+section.dark .disp{color:#9fb0c6}
+@media (prefers-reduced-motion: reduce){.ticker .track{animation:none}.sky .mv{display:none}}
+
 </style>
 </head>
 <body>
@@ -119,7 +158,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
   </div>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><svg class="stars" id="stars" preserveAspectRatio="none"></svg><div class="wrap">
   <div class="eyebrow">Research prototype · UAE banking system · synthetic data</div>
   <h1>Agents that attack.<br>Agents that investigate.<br><em>Proof</em> for every flag.</h1>
   <p class="lede">Fraud Arena stress-tests fraud and AML detectors by letting adaptive attacker agents probe a simulated UAE bank, then hardens the defence round by round. Every alert is explained by an investigator whose claims are checked against the evidence by plain code, not by another model.</p>
@@ -129,9 +168,12 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="stat"><div class="num">20–30%</div><p>Adaptive schemes still evading after 5 retraining rounds. A naive attacker is caught ~100% of the time.</p></div>
     <div class="stat"><div class="num">2 / 2</div><p>Injected hallucinations rejected by the deterministic checker. Every surviving claim cites a ledger record.</p></div>
   </div>
-</div></header>
+</div>
+<div class="sky" aria-hidden="true"><svg id="skyline" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"></svg></div>
+</header>
+<div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
 
-<section id="problem"><div class="wrap">
+<section id="problem" class="pattern"><div class="wrap">
   <div class="eyebrow">The problem</div>
   <h2>Detection that only learns from yesterday's fraud</h2>
   <p class="sub">Most monitoring stacks are trained on cases that were already caught. In the UAE, where instant payments, a large re-export economy and heavy remittance flows meet, that lag is expensive. And from 2026 the regulator also asks <em>why</em> a model decided.</p>
@@ -185,7 +227,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
   </div>
 </div></section>
 
-<section id="investigator"><div class="wrap">
+<section id="investigator" class="dark"><div class="wrap">
   <div class="eyebrow">Glass-box investigator</div>
   <h2>Click a claim to see the evidence behind it</h2>
   <p class="sub">A real output on a synthetic case: a trading-company account used for rapid pass-through. Two fluent but false sentences were injected on purpose. The checker rejected both because no ledger record supports them.</p>
@@ -200,7 +242,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
   </div>
 </div></section>
 
-<section id="limits"><div class="wrap">
+<section id="limits" class="pattern"><div class="wrap">
   <div class="eyebrow">Honest limits</div>
   <h2>What has to be true before anyone relies on this</h2>
   <div class="grid2">
@@ -300,9 +342,82 @@ let rt; window.addEventListener("resize",()=>{clearTimeout(rt); rt=setTimeout(()
       table(on ? new Set(cl.cites) : null); });
     box.appendChild(b);
   });
-  const d = document.createElement("p"); d.className="note"; d.textContent = "Disposition: draft for analyst review, not a filing decision."; box.appendChild(d);
+  const d = document.createElement("p"); d.className="note disp"; d.textContent = "Disposition: draft for analyst review, not a filing decision."; box.appendChild(d);
   table(null);
   document.getElementById("chain").innerHTML = c.chain.map(e=>`<div>#${e.seq} ${e.tool} · ${e.hash}… ← ${e.prev==="genesis"?"genesis":e.prev+"…"}</div>`).join("") + `<div style="color:${c.chain_ok?'#2f7d4f':'#c2412d'}">chain ${c.chain_ok?'verified ✓':'BROKEN'}</div>`;
+})();
+
+// ===== original skyline (procedural; no real buildings are reproduced) =====
+(function(){
+  let seed = 20261225; const rnd = () => (seed = (seed*1664525 + 1013904223) % 4294967296) / 4294967296;
+  const NS = "http://www.w3.org/2000/svg", WL = 372;   // water line
+  const back = [], front = [], tops = [];
+  // far layer: low haze towers
+  for(let x=-20; x<1620;){ const w=30+rnd()*60, h=60+rnd()*120; back.push(`<rect x="${x}" y="${WL-h}" width="${w}" height="${h}"/>`); x+=w+rnd()*6; }
+  // near layer: invented tower types
+  const towers = [];
+  for(let x=10; x<1600;){
+    const w = 44+rnd()*70; let h = 110+rnd()*170; const type = rnd();
+    if(x>980 && x<1120 && !towers.some(t=>t.hero)) { towers.push({x, w:78, h:330, kind:"stepped", hero:true}); x+=96; continue; }
+    if(x>360 && x<460 && !towers.some(t=>t.twin)) { towers.push({x, w:52, h:250, kind:"crown", twin:true}); towers.push({x:x+64, w:52, h:236, kind:"crown"}); x+=134; continue; }
+    towers.push({x, w, h, kind: type<.28?"taper": type<.48?"disc": type<.62?"slant":"box"}); x += w + 10 + rnd()*22;
+  }
+  const lit = [];
+  towers.forEach(t=>{
+    const {x,w,h} = t, y = WL-h; let shape;
+    if(t.kind==="stepped"){ // original stepped supertall with needle (generic setbacks, not a real building)
+      const s1=h*0.34, s2=h*0.62, s3=h*0.82;
+      shape = `<path d="M${x} ${WL} V${WL-s1} H${x+8} V${WL-s2} H${x+18} V${WL-s3} H${x+28} V${y} H${x+w-28} V${WL-s3} H${x+w-18} V${WL-s2} H${x+w-8} V${WL-s1} H${x+w} V${WL} Z"/><rect x="${x+w/2-1.5}" y="${y-70}" width="3" height="72"/>`;
+      tops.push([x+w/2, y-70]);
+    } else if(t.kind==="crown"){
+      shape = `<path d="M${x} ${WL} V${y+18} L${x+w/2} ${y-14} L${x+w} ${y+18} V${WL} Z"/>`; tops.push([x+w/2, y-14]);
+    } else if(t.kind==="taper"){
+      shape = `<path d="M${x} ${WL} L${x+w*0.18} ${y} H${x+w*0.82} L${x+w} ${WL} Z"/><rect x="${x+w/2-1}" y="${y-26}" width="2" height="28"/>`; tops.push([x+w/2, y-26]);
+    } else if(t.kind==="disc"){
+      shape = `<rect x="${x}" y="${y}" width="${w}" height="${h}"/><ellipse cx="${x+w/2}" cy="${y}" rx="${w*0.62}" ry="9"/>`; tops.push([x+w/2, y-9]);
+    } else if(t.kind==="slant"){
+      shape = `<path d="M${x} ${WL} V${y+22} L${x+w} ${y} V${WL} Z"/>`; tops.push([x+w, y]);
+    } else { shape = `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`; tops.push([x+w/2, y]); }
+    front.push(shape);
+    // lit windows
+    const y0 = t.kind==="stepped" ? WL - h*0.8 : y + 20;
+    for(let yy=y0; yy<WL-10; yy+=10){ for(let xx=x+6; xx<x+w-6; xx+=8){ if(rnd()<0.2){
+      const warm = rnd()<0.8; lit.push(`<rect x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" width="3.2" height="4.4" fill="${warm?'#f3d38f':'#9fd0ff'}" opacity="${(0.35+rnd()*0.6).toFixed(2)}"/>`); } } }
+  });
+  // money flows between rooftops; red = suspicious, intercepted by a blue ring
+  const flows = []; const pick = () => tops[Math.floor(rnd()*tops.length)];
+  for(let i=0;i<9;i++){
+    let a = pick(), b = pick(); if(Math.abs(a[0]-b[0])<180){ b = tops[(tops.indexOf(a)+7)%tops.length]; }
+    const mx=(a[0]+b[0])/2, my=Math.min(a[1],b[1]) - 60 - rnd()*80, d=`M${a[0]} ${a[1]} Q${mx} ${my} ${b[0]} ${b[1]}`;
+    const bad = i%3===1, dur=(3.4+rnd()*2.6).toFixed(1), beg=(rnd()*4).toFixed(1);
+    flows.push(`<path d="${d}" fill="none" stroke="${bad?'#ff8a73':'#f0c06b'}" stroke-opacity=".16" stroke-width="1.2" stroke-dasharray="3 5"/>`);
+    flows.push(`<circle class="mv" r="${bad?3.6:2.8}" fill="${bad?'#ff6b55':'#ffd88a'}"><animateMotion dur="${dur}s" begin="${beg}s" repeatCount="indefinite" path="${d}"/></circle>`);
+    if(bad) flows.push(`<circle class="mv" cx="${b[0]}" cy="${b[1]}" r="4" fill="none" stroke="#6fb6ff" stroke-width="2"><animate attributeName="r" values="2;2;16" keyTimes="0;.9;1" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.88;.92;1" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/></circle>`);
+  }
+  const beam = `<g class="mv" opacity=".5"><path d="M${tops[Math.floor(tops.length*0.62)][0]} ${tops[Math.floor(tops.length*0.62)][1]} l-260 -140 l40 -30 z" fill="url(#beam)"><animateTransform attributeName="transform" type="rotate" values="-18 ${tops[Math.floor(tops.length*0.62)].join(' ')};22 ${tops[Math.floor(tops.length*0.62)].join(' ')};-18 ${tops[Math.floor(tops.length*0.62)].join(' ')}" dur="14s" repeatCount="indefinite"/></path></g>`;
+  const city = `<g id="city"><g fill="#1c2b47">${back.join("")}</g><g fill="#0a1222">${front.join("")}</g><g>${lit.join("")}</g></g>`;
+  document.getElementById("skyline").innerHTML = `
+    <defs>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a48"/><stop offset="1" stop-color="#070d18"/></linearGradient>
+      <linearGradient id="beam" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6fb6ff" stop-opacity=".55"/><stop offset="1" stop-color="#6fb6ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="reflmask"><rect x="0" y="${WL}" width="1600" height="60" fill="url(#fade)"/></mask>
+    </defs>
+    ${beam}${city}
+    <rect x="0" y="${WL}" width="1600" height="60" fill="url(#water)"/>
+    <g mask="url(#reflmask)" transform="translate(0 ${2*WL}) scale(1 -1)"><use href="#city"/></g>
+    <g stroke="#f0c06b" stroke-opacity=".12">${Array.from({length:14},(_,i)=>`<line x1="${80+i*110}" x2="${130+i*110}" y1="${WL+12+(i%3)*12}" y2="${WL+12+(i%3)*12}"/>`).join("")}</g>
+    ${flows.join("")}`;
+  // stars
+  const st = document.getElementById("stars"); let sv = "";
+  for(let i=0;i<90;i++) sv += `<circle cx="${(rnd()*100).toFixed(2)}%" cy="${(rnd()*55).toFixed(2)}%" r="${(rnd()*1.1+0.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*0.5+0.15).toFixed(2)}"/>`;
+  st.innerHTML = sv;
+  // transaction ticker (synthetic)
+  const ch = ["AANI","UAEFTS","SWIFT","CARD","EXCH","WPS","CASH","VA"], em=["AUH","DXB","SHJ","AJM","RAK","FUJ","UAQ"];
+  let tk = "";
+  for(let i=0;i<34;i++){ const c=ch[Math.floor(rnd()*ch.length)], amt=Math.round(Math.exp(5+rnd()*6)), f = rnd()<0.12;
+    tk += `<span><b class="ch">${c}</b> ${em[Math.floor(rnd()*em.length)]} · AED ${amt.toLocaleString("en-US")} · ${f?'<b class="fl">FLAGGED → evidence ledger</b>':'<b class="ok">clear</b>'}</span>`; }
+  document.getElementById("ticker").innerHTML = tk + tk;
 })();
 </script>
 </body>
