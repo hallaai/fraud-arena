@@ -1,5 +1,7 @@
 # Experiment 0: red-vs-blue self-play on a synthetic UAE bank
 
+> Numbers below come from commit `de642ff`. The simulator has since gained general trading companies and the feature ownership rule (Experiment 1), so re-running today gives different numbers.
+
 **Setup.** 3,000 synthetic customers over 90 days (474k transactions): salaried expats with WPS payroll and exchange-house remittances, Emirati retail, SME owners, students and high-net-worth clients across six fictional banks and seven emirates. Channels: cards, Aani (IPP), UAEFTS, SWIFT, exchange houses, cash deposits and virtual-asset ramps. The structuring threshold (AED 55,000) is illustrative.
 
 - **Red v0:** evolutionary search over scheme parameters (24 candidates × 3 generations per typology per round). It may add *cover activity* (normal salary, card spend and P2P on controlled accounts). Every scheme must move ≥ AED 100k.

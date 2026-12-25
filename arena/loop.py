@@ -130,8 +130,9 @@ def main(rounds=4, out="results/exp0", n_accounts=6000, seed=7):
     outp = Path(out)
     outp.mkdir(parents=True, exist_ok=True)
     (outp / "log.json").write_text(json.dumps(log, indent=2))
-    (outp / "final_red_pool.json").write_text(json.dumps(red.pool, indent=2, default=str))
-    tx.head(2000).to_csv(outp / "sample_transactions.csv", index=False)
+    art = Path("/tmp/fraud_arena_artifacts")  # attack pools stay out of git (docs/safety.md)
+    art.mkdir(parents=True, exist_ok=True)
+    (art / "exp0_final_red_pool.json").write_text(json.dumps(red.pool, indent=2, default=str))
     return log
 
 

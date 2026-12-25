@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 data/raw/
 *.egg-info/
+results/**/final_red_pool.json

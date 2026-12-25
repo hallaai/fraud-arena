@@ -92,6 +92,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest                                                   # ledger + checker tests
 python -m arena.loop --rounds 4 --n-accounts 3000        # Experiment 0 (~1.5 min, CPU)
+python -m arena.exp1 --red v1 --blue graph               # one arm of Experiment 1 (~6 min)
+python -m arena.exp1_report                              # cross-evaluation of all 4 arms
 ```
 
 ## Safety and responsible use
@@ -100,7 +102,12 @@ Red agents act **only** through the simulator API and output structured actions,
 
 ## Latest results
 
-Experiment 0 (synthetic UAE bank, 3,000 customers, 474k transactions): red agents evaded a textbook-trained detector **89%** of the time. After one self-play round, blue caught **100%** of new red schemes, and recall on a never-seen typology (APP scams) rose from **42% to 98–100%**. The evidence-ledger checker rejected **2/2** injected hallucinations. Details and limitations: [`results/exp0/RESULTS.md`](results/exp0/RESULTS.md).
+**Experiment 1** (adaptive attackers vs graph-aware defenders, synthetic UAE bank, 3,000 customers, 511k transactions):
+- An adaptive attacker that sees risk scores, chooses its cover account type and camouflages mule networks keeps **20–30%** of schemes undetected even after 5 rounds of retraining. A naive attacker is caught ~100% of the time.
+- A defender hardened only against known or naive typologies catches just **47–60%** of adaptive attacks. Hardened against the adaptive attacker, it catches **78–89%**, and **98–100%** of a never-seen typology (APP scams).
+- **Every surviving scheme hides behind a general trading company.** Residual risk concentrates in trade-based laundering.
+
+Details: [`results/exp1/RESULTS.md`](results/exp1/RESULTS.md). Earlier baseline: [`results/exp0/RESULTS.md`](results/exp0/RESULTS.md).
 
 ## Status
 

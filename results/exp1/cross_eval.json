@@ -1,0 +1,30 @@
+{
+  "blue from v0/node": {
+    "red pool from v0/node": 1.0,
+    "red pool from v0/graph": 1.0,
+    "red pool from v1/node": 0.4722222222222222,
+    "red pool from v1/graph": 0.5277777777777778,
+    "held-out APP scam": 0.8
+  },
+  "blue from v0/graph": {
+    "red pool from v0/node": 1.0,
+    "red pool from v0/graph": 1.0,
+    "red pool from v1/node": 0.5972222222222222,
+    "red pool from v1/graph": 0.5833333333333334,
+    "held-out APP scam": 1.0
+  },
+  "blue from v1/node": {
+    "red pool from v0/node": 1.0,
+    "red pool from v0/graph": 1.0,
+    "red pool from v1/node": 0.8611111111111112,
+    "red pool from v1/graph": 0.8888888888888888,
+    "held-out APP scam": 0.9875
+  },
+  "blue from v1/graph": {
+    "red pool from v0/node": 1.0,
+    "red pool from v0/graph": 0.9305555555555556,
+    "red pool from v1/node": 0.7777777777777778,
+    "red pool from v1/graph": 0.9027777777777778,
+    "held-out APP scam": 1.0
+  }
+}
