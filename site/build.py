@@ -40,7 +40,8 @@ def main():
     res = ROOT / "results" / "exp1"
     data = {"case": demo_case(),
             "logs": {a: json.loads((res / f"log_{a}.json").read_text()) for a in ["v0_node", "v0_graph", "v1_node", "v1_graph"]},
-            "cross": json.loads((res / "cross_eval.json").read_text())}
+            "cross": json.loads((res / "cross_eval.json").read_text()),
+            "importance": json.loads((res / "feature_importance.json").read_text())}
     html = (ROOT / "site" / "template.html").read_text().replace("__DATA__", json.dumps(data, default=str))
     (ROOT / "site" / "index.html").write_text(html)
     print("wrote site/index.html", len(html) // 1024, "KB")

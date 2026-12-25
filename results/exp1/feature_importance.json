@@ -1,0 +1,137 @@
+[
+  {
+    "feature": "n_out",
+    "ap_drop": 0.2499,
+    "std": 0.0144
+  },
+  {
+    "feature": "salary_share_in",
+    "ap_drop": 0.0328,
+    "std": 0.0024
+  },
+  {
+    "feature": "sum_out",
+    "ap_drop": 0.0161,
+    "std": 0.0012
+  },
+  {
+    "feature": "nbr_count",
+    "ap_drop": 0.0145,
+    "std": 0.0013
+  },
+  {
+    "feature": "out_in_ratio",
+    "ap_drop": 0.0058,
+    "std": 0.0008
+  },
+  {
+    "feature": "max_over_median",
+    "ap_drop": 0.0014,
+    "std": 0.0003
+  },
+  {
+    "feature": "account_age_days",
+    "ap_drop": 0.001,
+    "std": 0.0003
+  },
+  {
+    "feature": "near_threshold_share",
+    "ap_drop": 0.0009,
+    "std": 0.0001
+  },
+  {
+    "feature": "risky_exit_share",
+    "ap_drop": 0.0003,
+    "std": 0.0002
+  },
+  {
+    "feature": "n_cash_deposits",
+    "ap_drop": 0.0003,
+    "std": 0.0002
+  },
+  {
+    "feature": "sum_in",
+    "ap_drop": 0.0003,
+    "std": 0.0003
+  },
+  {
+    "feature": "nbr_mean_n_in",
+    "ap_drop": 0.0002,
+    "std": 0.0002
+  },
+  {
+    "feature": "distinct_receivers",
+    "ap_drop": 0.0001,
+    "std": 0.0001
+  },
+  {
+    "feature": "nbr_mean_distinct_senders",
+    "ap_drop": 0.0001,
+    "std": 0.0002
+  },
+  {
+    "feature": "n_in",
+    "ap_drop": 0.0,
+    "std": 0.0001
+  },
+  {
+    "feature": "distinct_senders",
+    "ap_drop": 0.0,
+    "std": 0.0
+  },
+  {
+    "feature": "pass_through_24h",
+    "ap_drop": 0.0,
+    "std": 0.0001
+  },
+  {
+    "feature": "nbr_young_share",
+    "ap_drop": 0.0,
+    "std": 0.0
+  },
+  {
+    "feature": "new_payee_in_share",
+    "ap_drop": 0.0,
+    "std": 0.0
+  },
+  {
+    "feature": "nbr_mean_risky_exit_share",
+    "ap_drop": -0.0,
+    "std": 0.0001
+  },
+  {
+    "feature": "nbr_min_account_age_days",
+    "ap_drop": -0.0001,
+    "std": 0.0001
+  },
+  {
+    "feature": "nbr_mean_pass_through_24h",
+    "ap_drop": -0.0001,
+    "std": 0.0001
+  },
+  {
+    "feature": "two_hop_senders",
+    "ap_drop": -0.0001,
+    "std": 0.0001
+  },
+  {
+    "feature": "nbr_mean_out_in_ratio",
+    "ap_drop": -0.0001,
+    "std": 0.0002
+  },
+  {
+    "feature": "nbr_mean_account_age_days",
+    "ap_drop": -0.0002,
+    "std": 0.0001
+  },
+  {
+    "feature": "nbr_max_pass_through_24h",
+    "ap_drop": -0.0002,
+    "std": 0.0002
+  },
+  {
+    "feature": "nbr_mean_salary_share_in",
+    "ap_drop": -0.0003,
+    "std": 0.0001
+  }
+]

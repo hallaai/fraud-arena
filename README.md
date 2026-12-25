@@ -112,6 +112,67 @@ Under the hood, this runs `python site/build.py` (template + latest results → 
 
 Red agents act **only** through the simulator API and output structured actions, never social-engineering scripts or real-world instructions. The generated attack corpus is not published. See [`docs/safety.md`](docs/safety.md).
 
+## Under the hood: the ML
+
+### Unit of detection
+One **account** over a 90-day window. A scheme counts as caught if **any** of its accounts is alerted.
+
+### Features
+**15 node features** (per account, `arena/features.py`):
+
+| Feature | Meaning |
+|---|---|
+| `n_in`, `n_out` | number of credits / debits |
+| `sum_in`, `sum_out` | AED in / out |
+| `out_in_ratio` | AED out ÷ AED in |
+| `pass_through_24h` | share of outflow that left within 24 h of an inflow |
+| `near_threshold_share` | share of credits in [75%, 100%) of the reporting threshold |
+| `n_cash_deposits` | cash deposits |
+| `risky_exit_share` | share of outflow via exchange houses, VA ramps or SWIFT |
+| `distinct_senders`, `distinct_receivers` | unique internal counterparties |
+| `new_payee_in_share` | share of credits where the sender added a new payee |
+| `max_over_median` | largest transaction ÷ median transaction |
+| `account_age_days` | account age |
+| `salary_share_in` | share of inflow that is WPS payroll |
+
+**13 graph features** (1-hop, GraphSAGE-style mean/max over counterparties): `nbr_count`, `nbr_young_share` (neighbours ≤ 90 days old), neighbour means of age, pass-through, risky-exit share, out/in ratio, salary share, distinct senders and credits, `nbr_max_pass_through_24h`, `nbr_min_account_age_days`, `two_hop_senders`.
+
+**Ownership rule:** a transaction counts for an account only if that account generated it or it is part of a scheme. This keeps features identical whether an account is simulated alone or in the full world. Without it, labels leaked (see `results/exp1/RESULTS.md`).
+
+### Model
+- `HistGradientBoostingClassifier` (scikit-learn): 250 iterations, learning rate 0.08.
+- **Training data:** 70% of normal customers plus every attack seen so far (textbook cases in round 0, then each round's red schemes). Attacks are re-weighted to 20% of the normal mass to handle extreme class imbalance.
+- **Alert threshold:** the 99th percentile of scores on the other 30% of normal customers, i.e. a fixed **1% alert budget**, how banks actually operate. Strict `>` comparison: score ties at the threshold once inflated recall to 100%.
+- **Rules baseline** (Experiment 0): three legacy-style scenarios (structuring, rapid pass-through, young account with many senders).
+
+### Attacker search
+Evolutionary search per typology: 24 candidates, 6 elites, 4 generations per round, mutation over the parameter space. Every scheme must move ≥ AED 100k. **v0** gets caught/not-caught feedback only. **v1** also gets the risk score (fitness = −logit(score) when caught) and can pick its cover persona and network camouflage (recruited mules, 1–4 hubs, 0–3 layering hops, links to real customers).
+
+### Metrics
+**Primary metric: recall at a fixed alert budget.** Only the top 1% of normal customers by risk score can be alerted, as in a real monitoring team with limited analyst capacity. A scheme is **caught** if at least one of its accounts lands in that top 1%. Recall is the share of schemes caught. Next to it we report **value recall**, the share of laundered AED caught, because missing a large scheme is worse than missing a small one. Separately, we measure recall on a typology the model **never saw** (APP scams) to test generalisation. Precision is fixed by design: the budget sets how many normal customers get alerted (1%), so the comparison between models is purely how many schemes they catch within the same analyst capacity.
+
+| Metric | Definition |
+|---|---|
+| Red-evolved recall | share of the attacker's final pool (fresh executions) caught by that round's defender |
+| Value recall | share of AED value in those schemes that was caught |
+| Held-out recall | recall on 60–80 random APP-scam schemes, a typology never trained on |
+| Cross-eval | each final defender vs each arm's final attack pool |
+| Citation validity | share of investigator claims verified by the checker |
+| Permutation importance | drop in average precision when a feature is shuffled (`python -m arena.importance`) |
+
+### What the model actually relies on
+Permutation importance for the final v1/graph defender (`results/exp1/feature_importance.json`):
+
+| Feature | AP drop when shuffled |
+|---|---|
+| `n_out` | **0.250** |
+| `salary_share_in` | 0.033 |
+| `sum_out` | 0.016 |
+| `nbr_count` (graph) | 0.015 |
+| `out_in_ratio` | 0.006 |
+
+**Reading:** the defence mostly learned that controlled accounts have *less everyday activity* (fewer debits, less payroll, fewer real counterparties) than genuine customers. That is a realistic mule signal, but also a shortcut risk: an attacker who fakes full everyday activity, or a real bank where dormant-but-legitimate accounts are common, could break it. This is a further reason for peer-group baselines (roadmap item 1) and for testing on real historical cases.
+
 ## The story so far, in plain words
 
 **What we built.** A virtual UAE bank on fully synthetic data: 3,000 customers (salaried expats, Emirati retail clients, SMEs, students, high-net-worth clients, general trading companies) and about half a million transactions over three months. Two sides play inside it, round after round. Attacker agents design laundering schemes; the defence tries to catch them. Both learn.
