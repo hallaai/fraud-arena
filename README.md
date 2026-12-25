@@ -1,6 +1,6 @@
 # Fraud Arena
 
-**Explainable fraud and AML monitoring for the UAE banking system.**
+**Explainable fraud and AML monitoring for the UAE banking system.** · [Project page](https://hallaai.github.io/fraud-arena/)
 Red-vs-blue agent self-play, an evidence-ledger investigator, and a transaction foundation model, built entirely on synthetic data.
 
 > The winner in regulated fraud detection is not the model with the highest AUC.
