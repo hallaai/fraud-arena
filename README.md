@@ -1,0 +1,111 @@
+# Fraud Arena
+
+**Explainable fraud and AML monitoring for the UAE banking system.**
+Red-vs-blue agent self-play, an evidence-ledger investigator, and a transaction foundation model, built entirely on synthetic data.
+
+> The winner in regulated fraud detection is not the model with the highest AUC.
+> It is the system that can **prove** why it flagged a transaction.
+
+---
+
+## The problem
+
+Fraud and money-laundering defences in most banks are reactive:
+
+1. **Defence lags by one cycle.** Rules and gradient-boosted models learn only from cases that have already been labelled. A new scheme (an APP scam, a mule network, layering across several banks and exchange houses) succeeds until complaints and chargebacks pile up and an analyst writes a new rule.
+2. **Labels are incomplete and late.** Most laundering is never detected, so real-world labels miss a large share of positives. This is why synthetic data with perfect ground truth (e.g. IBM AMLworld) exists.
+3. **Investigation is the bottleneck.** Every alert needs context gathering and, when it is warranted, a Suspicious Transaction Report (STR) filed to the UAE Financial Intelligence Unit through goAML. LLMs can draft faster but hallucinate, and an invented fact in a regulatory filing is unacceptable.
+4. **Regulators now demand explainability.** In February 2026 the Central Bank of the UAE (CBUAE) issued its Guidance Note on Consumer Protection and the Responsible Adoption and Use of AI/ML by Licensed Financial Institutions. It requires documented governance, transparency, meaningful human oversight and data protection. In parallel, the UAE is phasing out SMS/e-mail OTPs and building a central Anti-Fraud Operations Centre.
+
+## What Fraud Arena does
+
+| Track | Component | Question it answers |
+|---|---|---|
+| **2. Arena** (core) | Red agents invent and *execute* schemes inside a UAE bank simulator; the blue stack tries to catch them; both learn across rounds. | *Can we catch schemes before they appear in production?* |
+| **3. Investigator** | An LLM agent investigates alerts. Every claim must cite a record that a tool call returned, logged in an append-only, replayable **evidence ledger**. A deterministic checker (code, not an LLM) rejects any claim it cannot verify. | *Can we explain every decision in a way an auditor can verify?* |
+| **1. Foundation model** | A transformer pre-trained on customer event sequences (masked event modelling). Its embeddings feed fraud, AML and credit heads, and per-event attributions feed the investigator. | *Can one behavioural representation replace hundreds of hand-crafted features?* |
+
+```
+ ┌──────────── UAE Bank Simulator (synthetic) ────────────┐
+ │ retail · SME · expat remittances · WPS payroll         │
+ │ channels: cards (incl. Jaywan) · Aani/IPP · UAEFTS ·   │
+ │           SWIFT · exchange houses · virtual-asset ramps │
+ └───────────────▲─────────────────────────┬──────────────┘
+                 │ actions                  │ events
+        ┌────────┴────────┐        ┌────────▼─────────┐
+        │   RED agents    │        │   BLUE stack     │
+        │ strategist      │◄───────┤ TFM embeddings   │
+        │ operator        │ caught?│ GNN on transfers │
+        │ mutator         │        │ rules            │
+        └─────────────────┘        └────────┬─────────┘
+                                            │ alert
+                                   ┌────────▼─────────┐
+                                   │  Investigator    │
+                                   │ tools → ledger → │
+                                   │ checker → STR    │
+                                   │ draft → analyst  │
+                                   └──────────────────┘
+```
+
+## Key metrics
+
+- **Novel-attack recall**: share of attacks generated in round *N* that a model trained only on rounds < *N* catches.
+- **Time-to-detect**: number of transactions before a scheme is flagged.
+- **Money-at-risk intercepted**: share of value stopped before cash-out.
+- **Citation validity**: share of investigator claims backed by a verified ledger record (target 100%).
+- **Post-checker hallucinations**: target 0.
+- **Average precision (AP)** on a temporal split, against an XGBoost baseline.
+- **Coverage map**: typology × channel heat-map of blind spots.
+
+## Data
+
+All data is synthetic. No real customer data is ever committed. See [`data/README.md`](data/README.md).
+
+| Dataset | Use |
+|---|---|
+| IBM AMLworld (HI/LI Small to Large) | Multi-bank laundering graph with perfect labels |
+| SAML-D (28 typologies) | Typology classification, explanation evaluation |
+| IBM TabFormer | Foundation-model pre-training and sanity checks |
+| SynthAML | Realistic alert distribution |
+| IBM AMLSim | Base for custom typology generation |
+
+## Repository layout
+
+```
+fraud-arena/
+├─ sim/            UAE bank simulator: channels, personas, typologies (YAML)
+├─ arena/          red agents, blue detectors, self-play loop
+├─ tfm/            tokeniser, pre-training, embeddings, probes
+├─ graph/          GNN on the transfer graph
+├─ investigator/   tools, evidence ledger, deterministic checker, STR drafts
+├─ eval/           metrics and reports
+├─ demo/           static replay viewer for GitHub Pages
+├─ docs/           methodology, model card, CBUAE mapping, safety
+└─ data/           download instructions only
+```
+
+## Quick start
+
+```bash
+git clone https://github.com/<you>/fraud-arena && cd fraud-arena
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest                              # ledger + checker tests
+python -m investigator.example      # toy investigation with a verified report
+```
+
+## Safety and responsible use
+
+Red agents act **only** through the simulator API and output structured actions, never social-engineering scripts or real-world instructions. The generated attack corpus is not published. See [`docs/safety.md`](docs/safety.md).
+
+## Status
+
+Research prototype. It is not a production system, not affiliated with any bank or regulator, and not legal or compliance advice.
+
+## References
+
+See [`docs/related-work.md`](docs/related-work.md).
+
+## License
+
+Apache-2.0
