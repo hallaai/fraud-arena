@@ -96,6 +96,18 @@ python -m arena.exp1 --red v1 --blue graph               # one arm of Experiment
 python -m arena.exp1_report                              # cross-evaluation of all 4 arms
 ```
 
+## Project page
+
+The page at https://hallaai.github.io/fraud-arena/ is generated from `results/` and served from the `gh-pages` branch.
+
+After rerunning experiments, refresh it with one command:
+
+```bash
+bash site/publish.sh      # rebuilds site/index.html and force-pushes it to gh-pages
+```
+
+Under the hood, this runs `python site/build.py` (template + latest results → `site/index.html`) and pushes that file to `gh-pages`. Commit `site/index.html` on `main` too if you want the source and the page to match.
+
 ## Safety and responsible use
 
 Red agents act **only** through the simulator API and output structured actions, never social-engineering scripts or real-world instructions. The generated attack corpus is not published. See [`docs/safety.md`](docs/safety.md).
